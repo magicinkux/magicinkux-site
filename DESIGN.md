@@ -86,6 +86,7 @@ The tone is editorial, calm and precise. Personality comes from motion (the livi
 - **Scroll reveal**: gallery images and rebuilt slides rise 14px and fade in as they enter the viewport, 0.9s on the standard easing. Off under reduced motion.
 - **Key decisions and Story columns**: each row (and each of The problem / The goal / The process, which now sit under a 1px rule) reveals as it scrolls in: its top rule draws left to right, then the number and the text rise in, staggered 0.14s per row. Off under reduced motion.
 - **Split-flap numbers** (deck slides only, e.g. Ji JR fit scores): each digit sits on a #1C1C1C tile with a center seam and flips through random digits before landing on the real value. Off under reduced motion.
+- **Live system diagrams** (DesignOS Full System slide): small balls flow left to right along the connectors (grey, turning #4F5BD5 after the AI step), queue and slow before each box, and boxes pulse when work arrives. Runs only while on screen and the tab is visible; static under reduced motion.
 - **Rotating headline**: lines cycle every 3.4s (the incoming line rises 18px, the outgoing line exits upward). It pauses on hover.
 - **Live dot**: pulses (opacity 1 → .2, 2.4s). The stats dot beats (scale 1 → 1.6, 3.2s).
 - **Reduced motion** (`prefers-reduced-motion: reduce`): the background is drawn once and frozen, with no entrance animation, no rotation and no count-up; hover becomes a static .57 opacity.

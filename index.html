@@ -154,6 +154,34 @@ h2{font-size:clamp(26px,2.6vw,36px);line-height:1.12}
 .toc:hover li .rw{opacity:.4}
 .toc li .rw:hover{opacity:1;transform:translateX(10px);color:var(--fg)}
 .toc.archive li .rw:hover{color:var(--fg)}
+/* DesignOS full-system diagram: live particle flow */
+.dos .dos-svg text{font-family:Geist,'Helvetica Neue',sans-serif}
+.dos .node .bx{transition:stroke .35s ease,stroke-width .35s ease}
+.dos .halo{transition:opacity .6s ease}
+.dos .pb{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.dos .ck{stroke-dasharray:20;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){
+  .dos .node.on .bx{stroke:#4F5BD5;stroke-width:2.6}
+  .dos .n-ship.on .halo{opacity:.55}
+  .dos .node.on .pb{transform:scale(1.1)}
+  .dos.flowing .aib{animation:dosBreath 2.6s ease-in-out infinite;animation-delay:calc(var(--i) * .5s);transform-box:fill-box;transform-origin:center}
+  .dos.flowing .spk{animation:dosSpin 7s linear infinite;transform-box:fill-box;transform-origin:center}
+  .dos.flowing .spk2{animation:dosSpin 11s linear infinite reverse;transform-box:fill-box;transform-origin:center}
+  .dos.flowing .wbars rect{animation:dosWrite 1.9s cubic-bezier(.45,0,.2,1) infinite;transform-box:fill-box;transform-origin:left center}
+  .dos.flowing .wbars rect:nth-child(2){animation-delay:.25s}
+  .dos.flowing .wbars rect:nth-child(3){animation-delay:.5s}
+  .dos .n-chk.on .ck{animation:dosTick .5s ease both}
+  .dos .n-chk.on .ck2{animation-delay:.12s}
+  .dos .n-vol.on .wv{animation:dosWave .45s ease-in-out infinite alternate}
+  .dos .n-vol.on .wv2{animation-delay:.15s}
+  .dos.flowing .dash{animation:dosMarch 1.4s linear infinite}
+}
+@keyframes dosBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@keyframes dosSpin{to{transform:rotate(360deg)}}
+@keyframes dosWrite{0%{transform:scaleX(.08)}55%,100%{transform:scaleX(1)}}
+@keyframes dosTick{from{stroke-dashoffset:20}to{stroke-dashoffset:0}}
+@keyframes dosWave{from{opacity:.15}to{opacity:1}}
+@keyframes dosMarch{to{stroke-dashoffset:14}}
 /* Deck slides rebuilt in code (Ji JR). Exception to the one-typeface rule: Geist + Fragment Mono, inside .sl only. */
 .sl{position:relative;width:100%;aspect-ratio:16/9;container-type:inline-size;background:#0A0A0A;color:#fff;overflow:hidden;font-family:Geist,'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
 .sl.lt{background:#fff;color:#0A0A0A}
@@ -285,7 +313,7 @@ const WORK = [
    decisions:["Designers write the skills and product facts. The AI only builds inside them.", "Every piece of work gets a volume from 1 to 5. Quiet work ships on its own; loud work gets a designer's review.", "The AI checks every draft for accessibility, system use, voice, product truth and recognition before anyone sees it.", "Requests arrive where work already starts, in Slack, Notion and Claude. There is no new tool to learn.", "The AI makes several options, the requester picks one, and a designer approves anything loud.", "Every step shows up in a visible trace, and every draft stays editable.", "For LUMA, I designed a solid L that frames a window of mountain air and changes with the time of day and the air quality."],
    result:"A full system design for how DesignOS takes in, builds, checks and routes work, plus a complete LUMA identity and the campaign the AI built from it. Goals for a first pilot, not results: 60% of work self-served, 10 minutes or less to an editable draft, and 70% of designer time on new ideas.",
    learn:"I don't design every screen. I design the system that helps everyone design well.",
-   images:imgs("designos", 14).slice(1),
+   images:["slide:designos:2", ...imgs("designos", 14).slice(2)],
    pdf:"pdfs/designos-case-study.pdf", pdfLabel:"Full deck (PDF)"},
   {slug:"jijr", title:"Ji JR", type:"AI agent", year:"2026",
    ctx:["Personal project, in daily use","Designer and builder","Designing for AI","Agent workflow across Gmail, Figma and a tracker","Built with Claude, no custom code"],
@@ -433,6 +461,163 @@ function countAttr(v, on){
   const dec = (m[2].split(".")[1] || "").length;
   return ` data-n="${m[2]}" data-dec="${dec}" data-pre="${esc(m[1])}" data-suf="${esc(m[3])}"`;
 }
+const DOS = (() => {
+  const B = "#4F5BD5", BL = "#EEF0FB", BB = "#C9D0F7", G = "#E3E1DA", K = "#111", T2 = "#6B6B6B", T1 = "#3A3A3A";
+  const bars = (x, y, ws, c) => ws.map((w, i) => `<rect x="${x}" y="${y + 22 * i}" width="${w}" height="10" fill="${c}"/>`).join("");
+  const person = (cx, cy) => `<g transform="translate(${cx} ${cy})"><g class="pb"><circle r="22" fill="#fff" stroke="${K}" stroke-width="1.5"/><circle cy="-5" r="5.5" fill="none" stroke="${K}" stroke-width="1.5"/><path d="M-9.5 11 C-9.5 3 9.5 3 9.5 11" fill="none" stroke="${K}" stroke-width="1.5"/></g></g>`;
+  const star = (s, c = B, w = 1.5) => `<path d="M0 -12 C1.2 -4 4 -1.2 12 0 C4 1.2 1.2 4 0 12 C-1.2 4 -4 1.2 -12 0 C-4 -1.2 -1.2 -4 0 -12Z" transform="scale(${s})" fill="none" stroke="${c}" stroke-width="${w / s}"/>`;
+  const ai = (cx, cy, i) => `<g transform="translate(${cx} ${cy})"><g class="aib" style="--i:${i}"><circle r="22" fill="${BL}" stroke="${B}" stroke-width="1.5"/><g class="spk">${star(.8)}</g></g></g>`;
+  const lab = (x, y, t, c = T1) => `<text x="${x}" y="${y}" font-size="22" letter-spacing="4" fill="${c}">${t}</text>`;
+  const desc = (x, y, lines, lh = 25, size = 19) => `<text x="${x}" y="${y}" font-size="${size}" fill="${T2}">${lines.map((l, i) => `<tspan x="${x}" dy="${i ? lh : 0}">${l}</tspan>`).join("")}</text>`;
+  const st = `fill="none" stroke="${K}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"`;
+  const node = (cls, d, body) => `<g class="a node ${cls}" style="--d:${d}s">${body}</g>`;
+
+  const svg = () => `
+<svg viewBox="0 0 1920 1080" class="dos-svg" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">
+  <g class="a" style="--d:.2s">
+    <text x="940" y="240" text-anchor="middle" font-family="'Fragment Mono',monospace" font-size="14" letter-spacing="2" fill="${T1}" class="fbl">+ HEAVY EDITS GO BACK TO DESIGNERS, WHO UPDATE THE SKILLS</text>
+    <path class="dash" d="M380 288 V255 H1660 V326" fill="none" stroke="${K}" stroke-width="1.5" stroke-dasharray="7 7"/>
+  </g>
+  <g class="a lines" style="--d:.3s" fill="none" stroke="${K}" stroke-width="1.5">
+    <path d="M380 441 V485 H900 V444"/><path d="M540 485 V527"/>
+    <path d="M260 605 H1460"/><path d="M1460 405 V775"/><path d="M1460 405 H1540"/><path d="M1460 775 H1540"/>
+    <path d="M620 684 V850"/>
+  </g>
+  <g class="parts"></g>
+  ${node("n-req", .35, `<rect class="bx" x="40" y="538" width="220" height="134" fill="#fff" stroke="${K}" stroke-width="1.5"/>
+    <path d="M73 572 H97 V590 H81 L74 597 Z" ${st}/>${bars(70, 615, [120, 150], G)}${person(260, 538)}
+    ${lab(40, 712, "REQUEST")}${desc(40, 743, ["The order. What someone asks", "for in Slack, Notion, or Claude", "where the work starts."])}`)}
+  ${node("n-skill", .5, `<rect class="bx" x="300" y="288" width="219" height="153" fill="#fff" stroke="${K}" stroke-width="1.5"/>
+    <rect x="314" y="304" width="192" height="24" fill="${BL}"/>
+    ${[["Sales deck", 1], ["Launch page"], ["Product screen"], ["Social post"]].map((r, i) => `<rect x="320" y="${311 + 27.5 * i}" width="8" height="8" ${r[1] ? `fill="${B}"` : `fill="none" stroke="${K}" stroke-width="1.3"`}/><text x="337" y="${320 + 27.5 * i}" font-size="15" fill="${r[1] ? B : K}">${r[0]}</text>`).join("")}
+    <text x="314" y="424" font-family="'Fragment Mono',monospace" font-size="11" letter-spacing="1.5" fill="${T2}">+ MORE SKILLS</text>
+    ${person(520, 287)}${lab(556, 310, "SKILLS")}${desc(556, 342, ["The recipes.", "Designers make one", "skill for each kind of", "work."])}`)}
+  ${node("n-fact", .6, `<rect class="bx" x="820" y="308" width="159" height="136" fill="#fff" stroke="${K}" stroke-width="1.5"/>
+    <g transform="translate(865 352)" ${st}><ellipse rx="12" ry="4.5" cy="-9"/><path d="M-12 -9 V9 C-12 15 12 15 12 9 V-9"/><path d="M-12 0 C-12 6 12 6 12 0"/></g>
+    ${bars(850, 386, [84, 108], G)}${person(980, 308)}${lab(1000, 359, "PRODUCT FACTS")}${desc(1000, 390, ["The ingredients. Names,", "prices and claims that", "are true today."])}`)}
+  ${node("n-ai", .7, `<rect class="bx" x="420" y="527" width="240" height="157" fill="${BL}" stroke="${B}" stroke-width="1.5"/>
+    <g transform="translate(465 569)"><g class="spk2">${star(1.05)}</g></g>
+    <g class="wbars">${bars(450, 604, [120, 154, 92], BB)}</g>${ai(660, 527, 0)}
+    ${lab(420, 725, "AI BUILDS", B)}${desc(420, 762, ["Picks a skill and", "uses the facts"], 28)}`)}
+  ${node("n-chk", .85, `<rect class="bx" x="780" y="527" width="239" height="157" fill="#fff" stroke="${K}" stroke-width="1.5"/>
+    <g stroke="${B}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="ck" d="M811 563 L815 567 L822 559"/><path class="ck ck2" d="M811 576 L815 580 L822 572"/><path d="M827 563 H839 M827 577 H839"/></g>
+    ${bars(810, 604, [120, 154, 92], G)}${ai(1019, 527, 1)}
+    ${lab(780, 725, "CHECKS (EVALS)")}${desc(780, 762, ["Fails get fixed", "and rebuilt"], 28)}`)}
+  ${node("n-vol", 1, `<rect class="bx" x="1140" y="527" width="239" height="157" fill="#fff" stroke="${K}" stroke-width="1.5"/>
+    <g stroke="${B}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M1172 563 H1178 L1186 557 V581 L1178 575 H1172 Z"/><path class="wv" d="M1191 564 C1194 567 1194 571 1191 574"/><path class="wv wv2" d="M1195 560 C1200 565 1200 573 1195 578"/></g>
+    ${bars(1170, 604, [120, 154, 92], G)}${ai(1380, 527, 2)}
+    ${lab(1140, 725, "+ VOLUME")}${desc(1140, 762, ["How loud is it?"], 28)}`)}
+  ${node("n-ship", 1.15, `<rect class="halo" x="1530" y="316" width="260" height="179" fill="none" stroke="${B}" stroke-width="2" opacity="0"/>
+    <rect class="bx" x="1540" y="326" width="240" height="159" fill="${K}"/>
+    <rect x="1571" y="357" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M1577 370 L1582 375 L1591 365" fill="none" stroke="#fff" stroke-width="1.5"/>
+    ${bars(1570, 404, [120, 154, 92], "#5C5C5C")}${person(1780, 326)}
+    ${lab(1540, 525, "SHIPS", K)}${desc(1540, 562, ["Volume 1–3"], 28)}`)}
+  ${node("n-rev", 1.25, `<rect class="bx" x="1540" y="697" width="240" height="157" fill="#fff" stroke="${K}" stroke-width="1.5"/>
+    <g transform="translate(1585 739)" ${st}><path d="M-14 0 C-8 -9 8 -9 14 0 C8 9 -8 9 -14 0Z"/><circle r="4.5"/></g>
+    ${bars(1570, 774, [120, 154, 92], G)}${person(1780, 697)}
+    ${lab(1540, 895, "+ DESIGNER REVIEWS")}${desc(1540, 932, ["Volume 4–5"], 28)}`)}
+  ${node("n-ask", 1.1, `<rect class="bx" x="420" y="850" width="240" height="136" fill="#fff" stroke="${K}" stroke-width="1.5"/>
+    <path d="M455 899 L458 889 L471 876 L478 883 L465 896 Z M468 879 L475 886" ${st}/>
+    ${bars(450, 930, [120, 150], G)}${person(660, 850)}
+    ${lab(420, 1027, "+ ASK A DESIGNER")}<text x="680" y="893" font-size="19" fill="${T2}">When no skill fits</text>`)}
+  <g class="a" style="--d:1.4s" font-size="19" fill="${T2}">
+    <g transform="translate(1298 1010)"><circle r="16" fill="${BL}" stroke="${B}" stroke-width="1.5"/>${star(.55)}</g><text x="1327" y="1017">AI does it</text>
+    <g transform="translate(1468 1010) scale(.73)"><circle r="22" fill="#fff" stroke="${K}" stroke-width="2"/><circle cy="-5" r="5.5" fill="none" stroke="${K}" stroke-width="2"/><path d="M-9.5 11 C-9.5 3 9.5 3 9.5 11" fill="none" stroke="${K}" stroke-width="2"/></g><text x="1497" y="1017">People own it</text>
+    <text x="1660" y="1017" fill="${K}">+</text><text x="1686" y="1017">What DesignOS adds</text>
+  </g>
+</svg>`;
+
+  const PATHS = {
+    ship: "M260 605 H1460 V405 H1540",
+    rev: "M260 605 H1460 V775 H1540",
+    ask: "M260 605 H620 V850",
+    s: "M380 441 V485 H540 V527",
+    f: "M900 444 V485 H540 V527",
+    loop: "M1660 326 V255 H380 V288"
+  };
+  // x ranges where particles enter a box (slow down just before, hide inside)
+  const GATES = [[420, 660, "n-ai"], [780, 1019, "n-chk"], [1140, 1379, "n-vol"]];
+
+  function start(fig){
+    const svgEl = fig.querySelector("svg.dos-svg"), layer = svgEl.querySelector(".parts");
+    const NS = "http://www.w3.org/2000/svg";
+    const geo = {};
+    for (const k in PATHS) { const p = document.createElementNS(NS, "path"); p.setAttribute("d", PATHS[k]); geo[k] = { p, L: p.getTotalLength() }; }
+    const nodes = {}; fig.querySelectorAll(".node").forEach(n => { const c = [...n.classList].find(c => c.startsWith("n-")); nodes[c] = n; });
+    const pulse = (k, ms = 520) => { const n = nodes[k]; if (!n) return; n.classList.add("on"); clearTimeout(n._t); n._t = setTimeout(() => n.classList.remove("on"), ms); };
+    const parts = [], rings = [];
+    const mk = (route, o = {}) => {
+      const c = document.createElementNS(NS, "circle");
+      const r = o.r || (4.5 + Math.random() * 5);
+      c.setAttribute("r", r); layer.appendChild(c);
+      parts.push({ c, route, s: 0, v: o.v || (150 + Math.random() * 90), a: o.a || (.45 + Math.random() * .5), r, blue: !!o.blue, gate: -1, done: false, small: !!o.small });
+    };
+    const ring = () => {
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", 260); c.setAttribute("cy", 605); c.setAttribute("fill", "none"); c.setAttribute("stroke", "#8E8A86");
+      layer.appendChild(c); rings.push({ c, t: 0 });
+    };
+    let last = 0, raf = 0, running = false, nextMain = 0, nextFeed = 0, nextLoop = 2.5, nextAsk = 3.2, clock = 0;
+    const frame = now => {
+      if (!running) return;
+      const dt = Math.min(.05, last ? (now - last) / 1000 : 0); last = now; clock += dt;
+      if (clock >= nextMain) {
+        const burst = Math.random() < .3 ? 3 + Math.floor(Math.random() * 2) : 1;
+        for (let i = 0; i < burst; i++) mk(Math.random() < .72 ? "ship" : "rev", { v: 150 + Math.random() * 90 - i * 18 });
+        if (burst > 1 || Math.random() < .35) ring();
+        pulse("n-req", 300);
+        nextMain = clock + .2 + Math.random() * .32;
+      }
+      if (clock >= nextFeed) { mk(Math.random() < .5 ? "s" : "f", { r: 3.5 + Math.random() * 3, v: 120 + Math.random() * 60, a: .5 }); nextFeed = clock + .5 + Math.random() * .6; }
+      if (clock >= nextLoop) { mk("loop", { r: 4.5, v: 260, a: .75, blue: true }); nextLoop = clock + 2.2 + Math.random() * 1.6; }
+      if (clock >= nextAsk) { mk("ask", { r: 5.5, v: 170, a: .85 }); nextAsk = clock + 3.5 + Math.random() * 3; }
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const q = parts[i], g = geo[q.route];
+        let f = 1;
+        const pt0 = g.p.getPointAtLength(q.s);
+        if (q.route === "ship" || q.route === "rev" || q.route === "ask") {
+          for (let k = 0; k < GATES.length; k++) {
+            const [x0, x1] = GATES[k];
+            if (pt0.y > 600 && pt0.y < 610) {
+              if (pt0.x > x0 - 70 && pt0.x < x0) f = .28 + .72 * (x0 - pt0.x) / 70;      // queue up before a box
+              if (pt0.x >= x0 && pt0.x <= x1) { f = .55; if (q.gate !== k) { q.gate = k; pulse(GATES[k][2]); } }
+              if (k === 0 && pt0.x > x1) q.blue = true;
+            }
+          }
+        }
+        q.s += q.v * f * dt;
+        const end = q.s >= g.L, pt = g.p.getPointAtLength(Math.min(q.s, g.L));
+        let op = q.a;
+        if (q.s < 40) op *= q.s / 40;
+        if (g.L - q.s < 30) op *= Math.max(0, (g.L - q.s) / 30);
+        q.c.setAttribute("cx", pt.x.toFixed(1)); q.c.setAttribute("cy", pt.y.toFixed(1));
+        q.c.setAttribute("fill", q.blue ? B : "#8E8A86"); q.c.setAttribute("opacity", op.toFixed(2));
+        if (end) {
+          if (q.route === "ship") pulse("n-ship", 700);
+          if (q.route === "rev") pulse("n-rev", 700);
+          if (q.route === "ask") pulse("n-ask", 700);
+          if (q.route === "s" || q.route === "f") pulse("n-ai", 400);
+          if (q.route === "loop") pulse("n-skill", 600);
+          q.c.remove(); parts.splice(i, 1);
+        }
+      }
+      for (let i = rings.length - 1; i >= 0; i--) {
+        const r = rings[i]; r.t += dt;
+        const k = r.t / 1.4;
+        if (k >= 1) { r.c.remove(); rings.splice(i, 1); continue; }
+        r.c.setAttribute("r", (10 + 44 * (1 - Math.pow(1 - k, 3))).toFixed(1));
+        r.c.setAttribute("opacity", (.45 * (1 - k)).toFixed(2));
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    const play = () => { if (running) return; running = true; last = 0; fig.classList.add("flowing"); raf = requestAnimationFrame(frame); };
+    const stop = () => { running = false; cancelAnimationFrame(raf); fig.classList.remove("flowing"); };
+    let vis = false;
+    new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; vis && !document.hidden ? setTimeout(() => vis && play(), 900) : stop(); }), { threshold: .2 }).observe(fig);
+    document.addEventListener("visibilitychange", () => document.hidden ? stop() : vis && play());
+  }
+  return { svg, start };
+})();
 const SLIDES = (() => {
   const u = n => `calc(${n}*var(--u))`;
   const pos = (x, y, w, h) => `left:${u(x)};top:${u(y)};${w != null ? `width:${u(w)};` : ""}${h != null ? `height:${u(h)};` : ""}`;
@@ -440,9 +625,9 @@ const SLIDES = (() => {
     `<div class="ab ${cls}${d != null ? " a" : ""}" style="${pos(x, y, w)}${d != null ? `--d:${d}s;` : ""}${css}">${html}</div>`;
   const fs = n => `font-size:${u(n)};`;
   const hr = (x, y, w, d = null) => `<div class="hr${d != null ? " gx" : ""}" style="${pos(x, y, w)}${d != null ? `--d:${d}s` : ""}"></div>`;
-  const head = () =>
+  const head = (proj = "Ji JR—2026") =>
     A("Ji Park\nProduct Designer", 40, 38, null, "mono") +
-    A("Case study\nJi JR—2026", 960, 38, null, "mono") +
+    A("Case study\n" + proj, 960, 38, null, "mono") +
     `<div class="ab mono" style="right:${u(40)};top:${u(38)}">magicinkux.com</div>` +
     `<div class="hr" style="left:${u(40)};right:${u(40)};top:${u(104)}"></div>`;
   const title = (t, s) => A(`${t}<br><span class="g1">${s}</span>`, 40, 140, 860, "t");
@@ -458,8 +643,8 @@ const SLIDES = (() => {
       A(String(k + 1), 960, 222 + 190 * k, 300, "big", d0 + .25 * k) +
       A(`${it[0]}<br><span class="g1">${it[1]}</span>`, 1404, 240 + 190 * k, 476, "", d0 + .25 * k + .1, fs(40) + "line-height:1.2")).join("") +
     hr(960, 200 + 190 * items.length, 920);
-  const S = (n, lt, label, inner) =>
-    `<figure class="sl${lt ? " lt" : ""}" aria-label="Slide ${n}: ${label}"><div class="sw">${head()}${inner}</div></figure>`;
+  const S = (n, lt, label, inner, proj, cls = "") =>
+    `<figure class="sl${lt ? " lt" : ""}${cls ? " " + cls : ""}" aria-label="Slide ${n}: ${label}"><div class="sw">${head(proj)}${inner}</div></figure>`;
 
   const s = {};
   s[2] = () => S(2, 1, "The Problem", title("The Problem", "Half my day went to legwork") +
@@ -592,7 +777,9 @@ const SLIDES = (() => {
     ["Two human gates", "Truth over polish", "Built around a real morning"].map((t, k) =>
       A(t, 990, 330 + 74 * k, 870, "", .9 + .3 * k, fs(50) + "line-height:1.2;color:#5A5A5A")).join(""));
 
-  return { jijr: s };
+  const dos = {};
+  dos[2] = () => S(2, 1, "The Full System", title("The Full System", "DesignOS") + DOS.svg(), "DesignOS—2026", "dos");
+  return { jijr: s, designos: dos };
 })();
 let slideFontsLoaded = false;
 function slideFonts(){
@@ -643,6 +830,7 @@ function revealOnScroll(){
     flaps.forEach(f => fIO.observe(f));
   }
   rows.forEach(el => { el.classList.add("dv"); revealIO.observe(el); });
+  document.querySelectorAll("figure.dos").forEach(f => { if (!f._dos) { f._dos = 1; DOS.start(f); } });
 }
 let countIO = null;
 function animateCounts(){
