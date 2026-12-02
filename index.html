@@ -68,6 +68,7 @@ h2{font-size:clamp(26px,2.6vw,36px);line-height:1.12}
 .ctx{list-style:none;margin:0;padding:0;font-size:clamp(15px,1.25vw,18px);line-height:1.25}
 .cover{grid-column:1/13;width:100%;max-width:100%;height:auto;display:block;margin-top:72px;background:#141414}
 .cover.ph{aspect-ratio:16/9}
+.sl{margin:0}
 .cover.sl{margin-top:128px}
 .ph{display:flex;align-items:flex-end;padding:14px;background:#141414;aspect-ratio:16/9}
 .ph span{font-size:10px;color:var(--dim)}
@@ -436,7 +437,7 @@ const SLIDES = (() => {
       A(`${it[0]}<br><span class="g1">${it[1]}</span>`, 1404, 240 + 190 * k, 476, "", d0 + .25 * k + .1, fs(40) + "line-height:1.2")).join("") +
     hr(960, 200 + 190 * items.length, 920);
   const S = (n, lt, label, inner) =>
-    `<figure class="sl${lt ? " lt" : ""}" aria-label="Slide ${n}: ${label}" style="margin:0"><div class="sw">${head()}${inner}</div></figure>`;
+    `<figure class="sl${lt ? " lt" : ""}" aria-label="Slide ${n}: ${label}"><div class="sw">${head()}${inner}</div></figure>`;
 
   const s = {};
   s[2] = () => S(2, 1, "The Problem", title("The Problem", "Half my day went to legwork") +
