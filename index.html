@@ -953,8 +953,8 @@ function animateCounts(){
 }
 function caseView(i){
   const w = WORK[i], prev = (i-1+WORK.length)%WORK.length, next = (i+1)%WORK.length;
-  const [cover, ...rest] = w.images;
-  const top = media(cover, w.title + " — image 1", "cover");
+  const [cover, ...rest] = w.afterStory ? [null, ...w.images] : w.images;
+  const top = cover ? media(cover, w.title + " — image 1", "cover") : "";
   const story = w.lede ? `
   <div class="g" style="margin-top:72px"><div class="col-l">Story</div><div class="col-main"><h2>${esc(w.lede)}</h2></div></div>
   <div class="g cols">
