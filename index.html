@@ -216,6 +216,43 @@ h2{font-size:clamp(26px,2.6vw,36px);line-height:1.12}
   .viz.rv:not(.in) .hand .nd .mk{border-color:#4A4A4A;background:#000;transform:scale(.6)}
 }
 @media (max-width:860px) and (prefers-reduced-motion:no-preference){.viz.rv:not(.in) .flow .line i{transform:scaleY(0)}}
+/* Deck slides rebuilt in code (Ji JR). Exception to the one-typeface rule: Geist + Fragment Mono, inside .sl only. */
+.sl{position:relative;width:100%;aspect-ratio:16/9;container-type:inline-size;background:#0A0A0A;color:#fff;overflow:hidden;font-family:Geist,'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
+.sl.lt{background:#fff;color:#0A0A0A}
+.sl>.sw{position:absolute;inset:0;--u:calc(100cqw / 1920)}
+.sl .ab{position:absolute}
+.sl .mono{font-family:'Fragment Mono',ui-monospace,Menlo,monospace;font-size:calc(14*var(--u));line-height:1.36;letter-spacing:.06em;text-transform:uppercase;white-space:pre}
+.sl .g1{color:#808080}
+.sl .mono.nc{text-transform:none;letter-spacing:.02em}
+.sl .hr{position:absolute;height:1px;background:#3D3D3D}
+.sl.lt .hr{background:#C7C7C7}
+.sl .t{font-size:calc(40*var(--u));line-height:1.15;letter-spacing:-.01em}
+.sl .b30{font-size:calc(30*var(--u));line-height:1.36}
+.sl .stat{font-size:calc(120*var(--u));line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.sl .big{font-size:calc(140*var(--u));line-height:1;letter-spacing:-.04em}
+.sl .lbl{font-size:calc(36*var(--u));line-height:1.2}
+.sl .trow{position:absolute;display:flex;align-items:center;border-bottom:1px solid #3D3D3D;font-size:calc(28*var(--u))}
+.sl.lt .trow{border-color:#C7C7C7}
+.sl .box{position:absolute;border:1px solid #3D3D3D;background:#141414;border-radius:calc(10*var(--u))}
+.sl.lt .box{border-color:#D6D6D6;background:#F7F7F7}
+.sl .bar{position:absolute;background:#555}
+.sl .frm{position:absolute;border:1px solid #3D3D3D;background:#141414}
+.sl .frm i{position:absolute;display:block;background:#555}
+.sl .frm i.w{background:#fff}
+.sl .cut{text-decoration:line-through;color:#808080}
+.sl .av{display:inline-flex;align-items:center;justify-content:center;width:calc(28*var(--u));height:calc(28*var(--u));background:#0A0A0A;color:#fff;border-radius:calc(4*var(--u));font-family:'Fragment Mono',monospace;font-size:calc(10*var(--u))}
+@media (prefers-reduced-motion:no-preference){
+  .sl .a{transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+  .sl.rv:not(.in) .a{opacity:0;transform:translateY(calc(16*var(--u)))}
+  .sl .gx{transform-origin:left center;transition:transform 1.1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+  .sl.rv:not(.in) .gx{transform:scaleX(0)}
+  .sl .gy{transform-origin:center bottom;transition:transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+  .sl.rv:not(.in) .gy{transform:scaleY(0)}
+  .sl .cut{transition:color .5s ease var(--d,0s),text-decoration-color .5s ease var(--d,0s)}
+  .sl.rv:not(.in) .cut{color:inherit;text-decoration-color:transparent}
+  .sl .fill{transition:background-color .5s ease var(--d,0s),border-color .5s ease var(--d,0s)}
+  .sl.rv:not(.in) .fill{background-color:transparent!important}
+}
 @media (prefers-reduced-motion:no-preference){
   #app>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
   #app>*:nth-child(2){animation-delay:.08s}#app>*:nth-child(3){animation-delay:.16s}#app>*:nth-child(4){animation-delay:.24s}#app>*:nth-child(5){animation-delay:.32s}#app>*:nth-child(6){animation-delay:.4s}#app>*:nth-child(7){animation-delay:.48s}#app>*:nth-child(8){animation-delay:.56s}
@@ -314,7 +351,7 @@ const WORK = [
    result:"Running every weekday from Dec 2, 2026: a job list at 7:45, a tailoring chat on my Mac at 8:50, and resumes and cover letters filed by date and company. Goals, not results yet: about 20 minutes a morning instead of two to three hours. I'm tracking hours saved, jobs reviewed against applied, and recruiter responses.",
    learn:"The design work isn't what the agent does. It's where it stops and hands the decision back.",
    viz:"jijr",
-   images:imgs("jijr", 13).slice(1),
+   images:Array.from({length:12}, (_,k) => "slide:jijr:" + (k+2)),
    pdf:"pdfs/jijr-case-study.pdf", pdfLabel:"Full deck (PDF)"},
   {slug:"chase-core-card", title:"Chase Core Card MVP", type:"App", year:"2025", animate:true,
    ctx:["JPMorgan Chase & Co.","Card and Channels DCE","Cross-functional product, design and marketing quads","Jobs-to-be-done research","Information architecture audit","Prototyping and testing"],
@@ -488,6 +525,176 @@ const VIZ = {
   </div></div>`;
   }
 };
+const SLIDES = (() => {
+  const u = n => `calc(${n}*var(--u))`;
+  const pos = (x, y, w, h) => `left:${u(x)};top:${u(y)};${w != null ? `width:${u(w)};` : ""}${h != null ? `height:${u(h)};` : ""}`;
+  const A = (html, x, y, w, cls = "", d = null, css = "") =>
+    `<div class="ab ${cls}${d != null ? " a" : ""}" style="${pos(x, y, w)}${d != null ? `--d:${d}s;` : ""}${css}">${html}</div>`;
+  const fs = n => `font-size:${u(n)};`;
+  const hr = (x, y, w, d = null) => `<div class="hr${d != null ? " gx" : ""}" style="${pos(x, y, w)}${d != null ? `--d:${d}s` : ""}"></div>`;
+  const head = () =>
+    A("Ji Park\nProduct Designer", 40, 38, null, "mono") +
+    A("Case study\nJi JR—2026", 960, 38, null, "mono") +
+    `<div class="ab mono" style="right:${u(40)};top:${u(38)}">magicinkux.com</div>` +
+    `<div class="hr" style="left:${u(40)};right:${u(40)};top:${u(104)}"></div>`;
+  const title = (t, s) => A(`${t}<br><span class="g1">${s}</span>`, 40, 140, 860, "t");
+  const para = (html, d = .2) => A(html, 960, 146, 760, "b30", d);
+  const table = (h1, h2, rows, d0 = .3) =>
+    `<div class="trow" style="${pos(960, 126, 920, 70)}"><span style="width:${u(480)}">${h1}</span><span>${h2}</span></div>` +
+    rows.map((r, k) => `<div class="trow a" style="${pos(960, 196 + 100 * k, 920, 100)}--d:${(d0 + .18 * k).toFixed(2)}s"><span class="g1" style="width:${u(480)}">${r[0]}</span><span>${r[1]}</span></div>`).join("");
+  const stat = (big, l1, l2, y = 881, d = .5) =>
+    hr(960, y, 920, d - .3) + A(big, 960, y + 30, 440, "stat", d) +
+    A(`${l1}<br><span class="g1">${l2}</span>`, 1400, y + 54, 480, "", d + .2, fs(34) + "line-height:1.2");
+  const numbered = (items, d0 = .3) =>
+    items.map((it, k) => hr(960, 200 + 190 * k, 920) +
+      A(String(k + 1), 960, 222 + 190 * k, 300, "big", d0 + .25 * k) +
+      A(`${it[0]}<br><span class="g1">${it[1]}</span>`, 1404, 240 + 190 * k, 476, "", d0 + .25 * k + .1, fs(40) + "line-height:1.2")).join("") +
+    hr(960, 200 + 190 * items.length, 920);
+  const S = (n, lt, label, inner) =>
+    `<figure class="sl${lt ? " lt" : ""}" aria-label="Slide ${n}: ${label}" style="margin:0"><div class="sw">${head()}${inner}</div></figure>`;
+
+  const s = {};
+  s[2] = () => S(2, 1, "The Problem", title("The Problem", "Half my day went to legwork") +
+    para("Every weekday after school drop-off, I spent hours searching LinkedIn, reading postings, rewriting my resume for each one and tracking where I’d applied.<br><br>Most of it was repetitive. And AI tools that help with resumes will happily make you sound better than you are.") +
+    A("A weekday morning", 40, 728, null, "mono g1") +
+    [[199, "9:00"], [420, "10:00"], [640, "11:00"], [860, "12:00"]].map(t =>
+      `<div class="ab" style="${pos(t[0], 770, null, 200)}width:1px;background:#D6D6D6"></div>` + A(t[1], t[0] + 6, 764, null, "mono g1", null, fs(11))).join("") +
+    A("Before", 40, 838, 150, "", null, fs(22)) +
+    `<div class="ab gx" style="${pos(199, 828, 661, 44)}background:#0A0A0A;--d:.4s"><span style="position:absolute;left:${u(14)};top:${u(10)};color:#fff;${fs(17)}">Search, read, rewrite, track</span></div>` +
+    A("With Ji JR", 40, 924, 150, "", null, fs(22)) +
+    `<div class="ab" style="${pos(199, 914, 661, 44)}border:1px solid #C7C7C7;box-sizing:border-box"></div>` +
+    `<div class="ab gx" style="${pos(199, 914, 76, 44)}background:#0A0A0A;--d:1.1s"></div>` +
+    A("Free for learning AI design", 292, 924, null, "g1", 1.5, fs(17)) +
+    A("Review the list, pick, apply: about 20 minutes. Target, measured from Dec 2.", 40, 1000, null, "g1", 1.6, fs(15)) +
+    stat("2–3 hrs", "Every weekday on the search", "Instead of learning AI"));
+
+  s[3] = () => S(3, 0, "The Idea", title("The Idea", "A junior, not an autopilot") +
+    para("Ji JR, short for Ji Junior, works like a junior designer on my team. It gathers, sorts, drafts and double-checks, then brings the work to me.<br><br>I keep two decisions: which jobs are worth my time, and when to hit Apply.") +
+    stat("2", "Decisions I keep", "Pick the job. Click Apply."));
+
+  const card = (y, t, sub, fit, d) =>
+    `<div class="box a" style="${pos(72, y, 776, 106)}background:#0A0A0A;--d:${d}s">` +
+    `<div style="position:absolute;left:${u(28)};top:${u(22)};${fs(21)}">${t}</div>` +
+    `<div class="g1" style="position:absolute;left:${u(28)};top:${u(60)};${fs(15)}">${sub}</div>` +
+    `<div style="position:absolute;right:${u(64)};top:${u(26)};${fs(44)}line-height:1;font-variant-numeric:tabular-nums">${fit}</div>` +
+    `<div class="mono g1" style="position:absolute;right:${u(28)};top:${u(28)};${fs(10)}">Fit</div></div>`;
+  s[4] = () => S(4, 0, "How It Works", title("How It Works", "Two runs every weekday") +
+    `<div class="box a" style="${pos(40, 473, 840, 559)}--d:.2s"></div>` +
+    A("7:45 AM · Email", 72, 505, null, "mono g1", .3, fs(11)) +
+    A("Ji JR job list — Wed, Dec 2", 72, 532, null, "", .3, fs(28)) + hr(72, 586, 776, .4) +
+    card(604, "Samsara — Staff Product Designer", "Remote · $144K–$257K · Posted yesterday", 84, .7) +
+    card(726, "Linktree — Staff Product Designer, Mobile", "Remote or hybrid · $200K–$230K · Reposted", 79, 1.0) +
+    card(848, "Google — Senior Staff UX Designer, AI Search", "New York · Pay unknown · New today", 88, 1.3) +
+    A("Sample from real postings; fit scores illustrative", 72, 990, null, "mono nc g1", 1.5, fs(10)) +
+    numbered([["Collect", "Job alerts from Gmail"], ["Verify", "On public career pages"], ["I pick", "In a chat on my Mac"], ["Tailor and save", "Resume, letter, PDF"]], .5));
+
+  const msg = (x, y, av, name, lines, d, right = false) =>
+    (right
+      ? A(`<span class="av">${av}</span>`, x, y, null, "", d) + A(`<b style="font-weight:500">${name}</b><br>${lines}`, x - 300, y - 4, 284, "", d, fs(16) + "text-align:right;line-height:1.5")
+      : A(`<span class="av">${av}</span>`, x, y, null, "", d) + A(`<b style="font-weight:500">${name}</b><br>${lines}`, x + 44, y - 4, 560, "", d, fs(16) + "line-height:1.5"));
+  s[5] = () => S(5, 1, "A Weekday Morning", title("A Weekday Morning", "Built around school drop-off") +
+    table("Time", "What happens", [["7:45", "The job list arrives by email"], ["8:45", "I’m home from drop-off"], ["8:50", "A chat opens on my Mac"], ["9:05", "I say “yes to 1 and 3”"], ["9:15", "Resumes and letters are saved"], ["After", "I review and click Apply"]]) +
+    `<div class="box a" style="${pos(40, 613, 840, 419)}--d:.2s"></div>` +
+    [64, 84, 104].map(x => `<div class="ab a" style="${pos(x, 636, 10, 10)}border-radius:50%;background:#C7C7C7;--d:.2s"></div>`).join("") +
+    A("8:50 AM · Chat on my Mac", 40, 634, 840, "mono g1", .2, fs(11) + "text-align:center") + hr(41, 664, 838, .3) +
+    msg(72, 692, "JR", "Ji JR", "Today’s list: 1 Samsara · 2 Linktree · 3 Google · 4 Okta. Which ones should I tailor for?", .6) +
+    msg(820, 782, "JP", "Ji", "yes to 1 and 3", 1.4, true) +
+    msg(72, 862, "JR", "Ji JR · Samsara done", "", 2.1) +
+    ["New resume frame in Figma", "Truth check cut 1 line", "Cover letter, 170 words", "Saved to Resume / 2026-12-02 / Samsara"].map((t, k) =>
+      A("•&nbsp;&nbsp;" + t, 116, 900 + 29 * k, 640, "", 2.4 + .25 * k, fs(17))).join(""));
+
+  s[6] = () => S(6, 0, "Triage", title("Triage", "Rules come from me, not the model") +
+    table("Skip", "Flag", [["Manager and director roles", "Fintech-heavy roles"], ["Base pay under $180K", "No pay listed"], ["Posted over two weeks ago", "Reposted jobs"], ["My current employer", "May manage people"], ["Security clearance required", "Can’t verify publicly"]]) +
+    A("First test · 64 jobs from 4 days of alerts", 40, 616, null, "mono g1", .2) +
+    [["Manager or director", 25], ["Kept for review", 25, 1], ["Too junior or not design", 8], ["Outside NYC area", 5], ["Clearance required", 1]].map((r, k) => {
+      const y = 668 + 72 * k, w = Math.max(14, 518 * r[1] / 25), d = .4 + .18 * k;
+      return A(r[0], 40, y + 7, 260, r[2] ? "" : "g1", null, fs(21)) +
+        `<div class="ab gx" style="${pos(311, y, w, 40)}background:${r[2] ? "#fff" : "#555"};--d:${d}s"></div>` +
+        A("≈" + r[1], 311 + w + 14, y + 7, null, "", d + .8, fs(21));
+    }).join("") +
+    A("Counts rounded from my Dec 1 test run.", 40, 1028, null, "mono nc g1", 1.6, fs(10)));
+
+  s[7] = () => S(7, 1, "Testing Before Trusting", title("Testing Before Trusting", "1 job in 64 listed a salary") +
+    para("Before scheduling anything, I ran each piece on real data. Four days of my alerts held 64 unique jobs, and only one showed pay.<br><br>So every job is now checked on the company’s careers page or Built In before my pay rule applies. Anything it can’t verify goes on a short list for me.") +
+    A("Could I read the full posting without LinkedIn?", 40, 652, null, "mono g1", .2) +
+    [["Samsara", "Full", 1], ["Linktree", "Full", 1], ["Google", "Partial", .5], ["Yahoo", "Partial", .5], ["Komodo", "Miss", 0]].map((c, k) => {
+      const x = 40 + 168 * k, d = .4 + .22 * k;
+      return `<div class="ab a" style="${pos(x, 694, 149, 149)}border:1px solid #0A0A0A;box-sizing:border-box;--d:${d}s"></div>` +
+        (c[2] ? `<div class="ab gy" style="${pos(x, 694 + 149 * (1 - c[2]), 149, 149 * c[2])}background:#0A0A0A;--d:${d + .3}s"></div>` : "") +
+        A(`${c[0]}<br><span class="g1" style="${fs(15)}">${c[1]}</span>`, x, 862, 160, "", d + .2, fs(20) + "line-height:1.35");
+    }).join("") +
+    A("Full: pay, setup and posting date found. Best single source: Built In.", 40, 1000, null, "g1", 1.6, fs(15)) +
+    stat("2 of 5", "Postings fully readable", "Without LinkedIn, in my test", 881, 1.2));
+
+  const frame = (x, name, sub, master, d) => {
+    const ws = [170, 170, 120, 170, 170, 120, 170, 170, 120], hot = [0, 1, 4, 6];
+    return `<div class="frm a" style="${pos(x, 633, 210, 272)}${master ? "border:2px solid #fff;" : ""}box-sizing:border-box;--d:${d}s">` +
+      `<i style="left:${u(18)};top:${u(20)};width:${u(110)};height:${u(12)}"></i>` +
+      `<i style="left:${u(18)};top:${u(43)};width:${u(150)};height:${u(4)}"></i>` +
+      ws.map((w, k) => `<i style="left:${u(18)};top:${u(75 + 20 * k)};width:${u(w)};height:${u(4)}"></i>`).join("") +
+      (master ? "" : `<i class="w gx" style="left:${u(18)};top:${u(20)};width:${u(110)};height:${u(12)};--d:${d + .4}s"></i>` +
+        hot.map((h, j) => `<i class="w gx" style="left:${u(18)};top:${u(75 + 20 * h)};width:${u(ws[h])};height:${u(4)};--d:${(d + .5 + .12 * j).toFixed(2)}s"></i>`).join("")) +
+      `</div>` + A(`${name}<br><span class="g1" style="${fs(16)}">${sub}</span>`, x, 922, 260, "", d, fs(22) + "line-height:1.3");
+  };
+  s[8] = () => S(8, 0, "Tailoring", title("Tailoring", "One frame per job") +
+    table("Changes", "Never changes", [["Tagline and summary", "Layout, type and spacing"], ["Bullet order and emphasis", "The master resume"], ["Which projects lead", "Facts, titles and metrics"], ["A short cover letter", "One page, always"]]) +
+    A("One frame per job · Only text changes", 40, 590, null, "mono g1", .2) +
+    frame(40, "Master", "Never edited", 1, .3) +
+    A("⟶", 262, 744, null, "g1", .7, fs(44)) +
+    frame(340, "Samsara", "Staff Product Designer", 0, .9) +
+    frame(600, "Google", "Senior Staff UX, AI Search", 0, 1.5));
+
+  s[9] = () => S(9, 1, "Where The AI Stops", A(`Where The AI Stops<br><span class="g1">Ji JR does the legwork.<br>I make the calls.</span>`, 40, 140, 860, "t") +
+    table("Ji JR can", "Only I can", [["Read and sort every alert", "Set the rules"], ["Verify pay and posting dates", "Pick which jobs"], ["Tailor the resume and letter", "Approve what goes out"], ["Cut claims it can’t trace", "Click Apply"], ["Track replies and remind me", "Talk to recruiters"]]) +
+    A("One job, start to finish", 40, 612, null, "mono g1", .2) +
+    [[["Read alerts", "Verify", "Score"], "I pick", 692], [["Tailor", "Truth check", "Save PDFs"], "I apply", 862]].map((row, r) => {
+      const y = row[2], d0 = .4 + 1.6 * r;
+      return `<div class="ab gx" style="${pos(54, y + 14, 768, null)}height:1px;background:#C7C7C7;--d:${d0}s"></div>` +
+        row[0].map((n, k) => `<div class="ab a" style="${pos(40 + 256 * k, y, 28, 28)}border:2px solid #0A0A0A;border-radius:50%;background:#fff;box-sizing:border-box;--d:${(d0 + .3 * k).toFixed(2)}s"></div>` +
+          A(n, 40 + 256 * k, y + 46, 240, "g1", d0 + .3 * k, fs(24))).join("") +
+        `<div class="ab a" style="${pos(808, y, 28, 28)}background:#0A0A0A;--d:${(d0 + 1).toFixed(2)}s"></div>` +
+        A(row[1], 808, y + 46, 200, "", d0 + 1, fs(24));
+    }).join("") +
+    A(`<span style="display:inline-block;width:${u(14)};height:${u(14)};border:1.5px solid #0A0A0A;border-radius:50%;vertical-align:-2px;margin-right:${u(10)}"></span>Ji JR<span style="display:inline-block;width:${u(14)};height:${u(14)};background:#0A0A0A;vertical-align:-2px;margin:0 ${u(10)} 0 ${u(50)}"></span>Me`, 40, 976, 400, "g1", 3.4, fs(18)));
+
+  s[10] = () => S(10, 0, "The Truth Check", title("The Truth Check", "It cuts. It doesn’t negotiate.") +
+    para("An AI rewriting my resume will make me sound more impressive than I am.<br><br>A separate review pass checks every line against my master resume. Anything it can’t trace is cut, and the report tells me what was cut.") +
+    `<div class="box a" style="${pos(40, 633, 840, 400)}--d:.2s"></div>` +
+    A("Truth check · Samsara resume", 72, 660, null, "mono g1", .3, fs(13)) +
+    [["Scaled one card experience across portfolios"], ["Partnered with Data Science on Core Card"], ["Shipped design system code to production", 1], ["Designs with Claude Code and Figma"]].map((l, k) => {
+      const y = 697 + 76 * k, d = .5 + .35 * k;
+      return hr(72, y, 776, d - .1) +
+        A(l[1] ? `<span class="cut" style="--d:${d + .9}s">${l[0]}</span>` : l[0], 72, y + 18, 540, "", d, fs(22)) +
+        A(l[1] ? "Cut: not in master" : "Traced to master", 620, y + 26, null, "mono" + (l[1] ? "" : " g1"), d + (l[1] ? .9 : .3), fs(11));
+    }).join("") +
+    A("Example lines; the check runs on every tailored resume and letter.", 72, 1002, null, "mono nc g1", 2, fs(10)) +
+    stat("0", "Claims it can’t back up", "Allowed into any application", 883, 2.2));
+
+  s[11] = () => S(11, 1, "What Shaped It", title("What Shaped It", "Access, not intelligence") +
+    numbered([["LinkedIn blocks bots", "Verify on public pages"], ["Only my Mac saves files", "Tailoring waits for 8:50"], ["Figma was blocked", "I allowed one domain"], ["I’m out until 8:45", "The schedule moved"]]));
+
+  s[12] = () => S(12, 0, "Knowing It Works", title("Knowing It Works", "What I’m tracking from Dec 2") +
+    table("Measure", "Why it matters", [["Hours per morning", "Did I get my time back?"], ["Jobs reviewed vs. applied", "Is the triage sharp?"], ["Recruiter responses", "Is the tailoring working?"], ["Truth-check cuts", "How often it overreached"]]));
+
+  s[13] = () => S(13, 0, "The Takeaway", title("The Takeaway", "(Designing for AI)") +
+    A("The design work isn’t what the agent does. It’s where it stops and hands the decision back.", 990, 140, 870, "", .2, fs(50) + "line-height:1.18;letter-spacing:-.01em") +
+    ["Two human gates", "Truth over polish", "Built around a real morning"].map((t, k) =>
+      A(t, 990, 330 + 74 * k, 870, "", .9 + .3 * k, fs(50) + "line-height:1.2;color:#5A5A5A")).join(""));
+
+  return { jijr: s };
+})();
+let slideFontsLoaded = false;
+function slideFonts(){
+  if (slideFontsLoaded) return; slideFontsLoaded = true;
+  const l = document.createElement("link"); l.rel = "stylesheet";
+  l.href = "https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Geist:wght@400;500&display=swap";
+  document.head.appendChild(l);
+}
+function media(src, alt, cls){
+  const m = /^slide:([a-z0-9-]+):(\d+)$/.exec(src);
+  if (m && SLIDES[m[1]] && SLIDES[m[1]][m[2]]) { slideFonts(); return SLIDES[m[1]][m[2]]().replace('<figure class="sl', `<figure class="${cls} sl`); }
+  return img(src, alt, cls);
+}
 let revealIO = null;
 function revealOnScroll(){
   if (revealIO) { revealIO.disconnect(); revealIO = null; }
@@ -526,7 +733,7 @@ function animateCounts(){
 function caseView(i){
   const w = WORK[i], prev = (i-1+WORK.length)%WORK.length, next = (i+1)%WORK.length;
   const [cover, ...rest] = w.images;
-  const top = img(cover, w.title + " — image 1", "cover");
+  const top = media(cover, w.title + " — image 1", "cover");
   const story = w.lede ? `
   <div class="g" style="margin-top:72px"><div class="col-l">Story</div><div class="col-main"><h2>${esc(w.lede)}</h2></div></div>
   <div class="g cols">
@@ -551,7 +758,7 @@ function caseView(i){
       <ul class="ctx"><li>${esc(w.year)}</li>${w.ctx.map(c=>`<li>${esc(c)}</li>`).join("")}${w.pdf ? `<li><a class="pdf" href="${w.pdf}" target="_blank" rel="noopener">${esc(w.pdfLabel)}</a></li>` : ""}</ul></div>
     ${top}
   </div>${story}
-  <div class="gallery">${rest.map((src,k)=>img(src, w.title + " — image " + (k+2), "gimg")).join("")}</div>${results}
+  <div class="gallery">${rest.map((src,k)=>media(src, w.title + " — image " + (k+2), "gimg")).join("")}</div>${results}
   <div class="g foot"><div class="c1"><button type="button" data-back>← Back</button></div>
     <div class="c3">${i === 0 ? "" : `<button data-go="${prev}">Previous<br>${esc(WORK[prev].title)}</button>`}<button data-go="${next}">Next<br>${esc(WORK[next].title)}</button></div>
     <div class="c5">${pad(i+1)} / ${pad(WORK.length)}</div></div>`;

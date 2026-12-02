@@ -50,7 +50,7 @@ The tone is editorial, calm and precise. Personality comes from motion (the livi
 - **Spark colors** (soft blue, teal, orange, violet, pink) appear ONLY in the background canvas as brief glows on individual nodes. Never use them for text, buttons or UI.
 
 ## Typography
-- One family, Helvetica Neue. No second typeface.
+- One family, Helvetica Neue. No second typeface. Exception: deck slides rebuilt in code (`.sl`, e.g. Ji JR) use Geist and Fragment Mono, loaded only when a slide renders, so they match the Figma deck and PDF.
 - Headlines are always weight 400 (regular), never bold. Hierarchy comes from size and space.
 - Bold (700) is only for the name in the nav, employer names in Experience, and stat labels.
 - Metadata and column labels are tiny (10px). The contrast between tiny labels and large headlines is the signature look.
