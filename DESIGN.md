@@ -68,6 +68,7 @@ The tone is editorial, calm and precise. Personality comes from motion (the livi
 ## Views
 - **Index**: rotating headline ("I'm Ji, a UX designer who" in dim + a rotating line in white), a 16px dash, the Bret Victor "magic ink" quote at 10px, then Contents: "1.0 Selected work" and "2.0 Archive" (faint).
 - **Case study** (in this order): number + title as h1 → Context list (year, client, role, team, methods, PDF link) → full-width cover image → Story (lede as h2) → three columns (The problem / The goal / The process) → numbered Key decisions → image gallery → Results paragraph → stats with a count-up animation → Key learning as h2 → footer with Back, Previous/Next and "01 / 09".
+- **Live visuals** (optional `viz` field in WORK, rendered after Key decisions): simple bar rows and line lists drawn in HTML/CSS with the existing colors (fg, dim, faint, rule) and type sizes. Bars grow from the left, lines appear one by one, on scroll reveal. Under reduced motion they show their final state.
 - Archive projects show only the context and images (no story, no stats).
 - **About**: intent statement as h1, approach, Experience and Education as two-column fact lists (dates | role, **Employer**).
 - **Contact**: "Let's grab a virtual coffee." as h1, then Direct (email, phone, resume) and Elsewhere (LinkedIn, Strava).
