@@ -68,7 +68,6 @@ The tone is editorial, calm and precise. Personality comes from motion (the livi
 ## Views
 - **Index**: rotating headline ("I'm Ji, a UX designer who" in dim + a rotating line in white), a 16px dash, the Bret Victor "magic ink" quote at 10px, then Contents: "1.0 Selected work" and "2.0 Archive" (faint).
 - **Case study** (in this order): number + title as h1 → Context list (year, client, role, team, methods, PDF link) → full-width cover image → Story (lede as h2) → three columns (The problem / The goal / The process) → numbered Key decisions → image gallery → Results paragraph → stats with a count-up animation → Key learning as h2 → footer with Back, Previous/Next and "01 / 09".
-- **Live visuals** (optional `viz` field in WORK, rendered after Key decisions): simple bar rows and line lists drawn in HTML/CSS with the existing colors (fg, dim, faint, rule) and type sizes. Bars grow from the left, lines appear one by one, on scroll reveal. Under reduced motion they show their final state. A step flow may use a 9px white travelling dot, and handoff diagrams use small circle markers (Ji JR) vs filled squares (me) as the two exceptions to radius 0.
 - Archive projects show only the context and images (no story, no stats).
 - **About**: intent statement as h1, approach, Experience and Education as two-column fact lists (dates | role, **Employer**).
 - **Contact**: "Let's grab a virtual coffee." as h1, then Direct (email, phone, resume) and Elsewhere (LinkedIn, Strava).
@@ -84,7 +83,7 @@ The tone is editorial, calm and precise. Personality comes from motion (the livi
 ## Motion
 - **Background**: a full-screen canvas of drifting dots (28–90 depending on screen size, about 12% of them larger) joined by hairlines when close (white, up to 20% opacity). Dots move away from the cursor, and occasionally one glows briefly in a spark color. It pauses when the tab is hidden.
 - **Page entrance**: each block rises 14px and fades in, staggered by 0.08s.
-- **Scroll reveal**: gallery images (and live visuals) rise 14px and fade in as they enter the viewport, 0.9s on the standard easing. Off under reduced motion.
+- **Scroll reveal**: gallery images and rebuilt slides rise 14px and fade in as they enter the viewport, 0.9s on the standard easing. Off under reduced motion.
 - **Rotating headline**: lines cycle every 3.4s (the incoming line rises 18px, the outgoing line exits upward). It pauses on hover.
 - **Live dot**: pulses (opacity 1 → .2, 2.4s). The stats dot beats (scale 1 → 1.6, 3.2s).
 - **Reduced motion** (`prefers-reduced-motion: reduce`): the background is drawn once and frozen, with no entrance animation, no rotation and no count-up; hover becomes a static .57 opacity.
