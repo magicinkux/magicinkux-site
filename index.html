@@ -154,6 +154,22 @@ h2{font-size:clamp(26px,2.6vw,36px);line-height:1.12}
 .toc:hover li .rw{opacity:.4}
 .toc li .rw:hover{opacity:1;transform:translateX(10px);color:var(--fg)}
 .toc.archive li .rw:hover{color:var(--fg)}
+/* Living L windows on LUMA output images */
+.lwin{position:relative;overflow:hidden}
+.lw{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.lw .lwz{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lw i{position:absolute;display:block}
+.lw .mist{background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0));filter:blur(4px);opacity:0;mix-blend-mode:screen}
+.lw .glint{background:repeating-linear-gradient(100deg,rgba(255,255,255,0) 0 7%,rgba(255,255,255,.5) 8%,rgba(255,255,255,0) 9.5%);background-size:220% 100%;mix-blend-mode:soft-light;opacity:0;-webkit-mask:linear-gradient(transparent,#000 35%,#000);mask:linear-gradient(transparent,#000 35%,#000)}
+@media (prefers-reduced-motion:no-preference){
+  .lwin.in .lwz{animation:lwZoom 11s ease-in-out infinite alternate;animation-delay:var(--d)}
+  .lwin.in .mist{animation:lwMist 17s linear infinite;animation-delay:calc(var(--d) - 4s)}
+  .lwin.in .mist.m2{animation-duration:23s;animation-delay:calc(var(--d) - 13s)}
+  .lwin.in .glint{animation:lwGlint 7s linear infinite;opacity:.55}
+}
+@keyframes lwZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes lwMist{0%{transform:translateX(-70%);opacity:0}15%{opacity:.45}85%{opacity:.45}100%{transform:translateX(70%);opacity:0}}
+@keyframes lwGlint{from{background-position:0 0}to{background-position:-220% 0}}
 /* DesignOS full-system diagram: live particle flow */
 .dos .dos-svg text{font-family:Geist,'Helvetica Neue',sans-serif}
 .dos .node .bx{transition:stroke .35s ease,stroke-width .35s ease}
@@ -839,6 +855,7 @@ function slideFonts(){
 function media(src, alt, cls){
   const m = /^slide:([a-z0-9-]+):(\w+)$/.exec(src);
   if (m && SLIDES[m[1]] && SLIDES[m[1]][m[2]]) { slideFonts(); return SLIDES[m[1]][m[2]]().replace('<figure class="sl', `<figure class="${cls} sl`); }
+  if (LWINS[src]) return lwin(src, alt, cls);
   return img(src, alt, cls);
 }
 function runFlap(el){
@@ -853,6 +870,27 @@ function runFlap(el){
     };
     setTimeout(tick, 120 * i);
   });
+}
+const LWINS = {
+  "images/designos/designos-03.jpg": [
+    { bar: [1011, 181, 1077, 373], foot: [1011, 373, 1205, 437] },
+    { bar: [1584, 210, 1637, 364], foot: [1584, 364, 1742, 416] }
+  ]
+};
+function lwin(src, alt, cls){
+  const X = v => (v / 19.2).toFixed(3) + "%", Y = v => (v / 10.8).toFixed(3) + "%";
+  const ls = LWINS[src].map((L, i) => {
+    const [bx0, by0, bx1] = L.bar, [, fy0, fx1, fy1] = L.foot, k = .8;
+    const poly = [[bx0 + k, by0 + k], [bx1 - k, by0 + k], [bx1 - k, fy0 + k], [fx1 - k, fy0 + k], [fx1 - k, fy1 - k], [bx0 + k, fy1 - k]].map(p => X(p[0]) + " " + Y(p[1])).join(",");
+    const px = (bx0 + bx1) / 2, py = (fy0 + fy1) / 2;
+    return `<div class="lw" style="clip-path:polygon(${poly});--d:${i * 1.7}s">
+      <img class="lwz" src="${src}" alt="" style="transform-origin:${X(px)} ${Y(py)}">
+      <i class="mist" style="left:${X(bx0 - 40)};top:${Y(by0)};width:${X(fx1 - bx0 + 80)};height:${Y((fy0 - by0) * .7)}"></i>
+      <i class="mist m2" style="left:${X(bx0 - 40)};top:${Y(by0 + (fy0 - by0) * .35)};width:${X(fx1 - bx0 + 80)};height:${Y((fy0 - by0) * .6)}"></i>
+      <i class="glint" style="left:${X(bx0)};top:${Y(fy0)};width:${X(fx1 - bx0)};height:${Y(fy1 - fy0)}"></i>
+    </div>`;
+  }).join("");
+  return `<div class="${cls} lwin" role="img" aria-label="${esc(alt)}"><img src="${src}" alt="" loading="lazy" style="display:block;width:100%;height:auto">${ls}</div>`;
 }
 let revealIO = null;
 function revealOnScroll(){
