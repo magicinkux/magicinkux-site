@@ -247,7 +247,7 @@ h2{font-size:clamp(26px,2.6vw,36px);line-height:1.12}
 .dos .pb{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .dos .ck{stroke-dasharray:20;stroke-dashoffset:0}
 @media (prefers-reduced-motion:no-preference){
-  .dos .node.on .bx{stroke:#4F5BD5;stroke-width:2.6}
+  .dos .node.on .bx{stroke:#4F5BD5;stroke-width:1.4}
   .dos .n-ship.on .halo{opacity:.55}
   .dos .node.on .pb{transform:scale(1.1)}
   .dos.flowing .aib{animation:dosBreath 2.6s ease-in-out infinite;animation-delay:calc(var(--i) * .5s);transform-box:fill-box;transform-origin:center}
@@ -550,67 +550,67 @@ function countAttr(v, on){
   return ` data-n="${m[2]}" data-dec="${dec}" data-pre="${esc(m[1])}" data-suf="${esc(m[3])}"`;
 }
 const DOS = (() => {
-  const B = "#4F5BD5", BL = "#EEF0FB", BB = "#C9D0F7", G = "#E3E1DA", K = "#111", T2 = "#6B6B6B", T1 = "#3A3A3A";
-  const bars = (x, y, ws, c) => ws.map((w, i) => `<rect x="${x}" y="${y + 22 * i}" width="${w}" height="10" fill="${c}"/>`).join("");
-  const person = (cx, cy) => `<g transform="translate(${cx} ${cy})"><g class="pb"><circle r="22" fill="#fff" stroke="${K}" stroke-width="1.5"/><circle cy="-5" r="5.5" fill="none" stroke="${K}" stroke-width="1.5"/><path d="M-9.5 11 C-9.5 3 9.5 3 9.5 11" fill="none" stroke="${K}" stroke-width="1.5"/></g></g>`;
+  const B = "#4F5BD5", BL = "#F6F7FE", BB = "#D9DEFA", G = "#ECEAE5", K = "#111", LN = "#A3A3A3", T2 = "#8A8A8A", T1 = "#5A5A5A";
+  const bars = (x, y, ws, c) => ws.map((w, i) => `<rect x="${x}" y="${y + 22 * i + 3}" width="${w}" height="4" fill="${c}"/>`).join("");
+  const person = (cx, cy) => `<g transform="translate(${cx} ${cy})"><g class="pb"><circle r="18" fill="#fff" stroke="${LN}" stroke-width="1"/><circle cy="-4" r="4.5" fill="none" stroke="${T1}" stroke-width="1"/><path d="M-8 9 C-8 2.5 8 2.5 8 9" fill="none" stroke="${T1}" stroke-width="1"/></g></g>`;
   const star = (s, c = B, w = 1.5) => `<path d="M0 -12 C1.2 -4 4 -1.2 12 0 C4 1.2 1.2 4 0 12 C-1.2 4 -4 1.2 -12 0 C-4 -1.2 -1.2 -4 0 -12Z" transform="scale(${s})" fill="none" stroke="${c}" stroke-width="${w / s}"/>`;
-  const ai = (cx, cy, i) => `<g transform="translate(${cx} ${cy})"><g class="aib" style="--i:${i}"><circle r="22" fill="${BL}" stroke="${B}" stroke-width="1.5"/><g class="spk">${star(.8)}</g></g></g>`;
-  const lab = (x, y, t, c = T1) => `<text x="${x}" y="${y}" font-size="22" letter-spacing="4" fill="${c}">${t}</text>`;
+  const ai = (cx, cy, i) => `<g transform="translate(${cx} ${cy})"><g class="aib" style="--i:${i}"><circle r="18" fill="#fff" stroke="${B}" stroke-width="1"/><g class="spk">${star(.62, B, 1)}</g></g></g>`;
+  const lab = (x, y, t, c = T1) => `<text x="${x}" y="${y - 2}" font-family="'Fragment Mono',monospace" font-size="15" letter-spacing="3.5" fill="${c}">${t}</text>`;
   const desc = (x, y, lines, lh = 25, size = 19) => `<text x="${x}" y="${y}" font-size="${size}" fill="${T2}">${lines.map((l, i) => `<tspan x="${x}" dy="${i ? lh : 0}">${l}</tspan>`).join("")}</text>`;
-  const st = `fill="none" stroke="${K}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"`;
+  const st = `fill="none" stroke="${T1}" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"`;
   const node = (cls, d, body) => `<g class="a node ${cls}" style="--d:${d}s">${body}</g>`;
 
   const svgDOS = () => `
 <svg viewBox="0 0 1920 1080" class="dos-svg" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">
   <g class="a" style="--d:.2s">
     <text x="940" y="240" text-anchor="middle" font-family="'Fragment Mono',monospace" font-size="14" letter-spacing="2" fill="${T1}" class="fbl">+ HEAVY EDITS GO BACK TO DESIGNERS, WHO UPDATE THE SKILLS</text>
-    <path class="dash" d="M380 288 V255 H1660 V326" fill="none" stroke="${K}" stroke-width="1.5" stroke-dasharray="7 7"/>
+    <path class="dash" d="M380 288 V255 H1660 V326" fill="none" stroke="${LN}" stroke-width="1" stroke-dasharray="7 7"/>
   </g>
-  <g class="a lines" style="--d:.3s" fill="none" stroke="${K}" stroke-width="1.5">
+  <g class="a lines" style="--d:.3s" fill="none" stroke="${LN}" stroke-width="1" stroke-dasharray="3 5">
     <path d="M380 441 V485 H900 V444"/><path d="M540 485 V527"/>
     <path d="M260 605 H1460"/><path d="M1460 405 V775"/><path d="M1460 405 H1540"/><path d="M1460 775 H1540"/>
     <path d="M620 684 V850"/>
   </g>
   <g class="parts"></g>
-  ${node("n-req", .35, `<rect class="bx" x="40" y="538" width="220" height="134" fill="#fff" stroke="${K}" stroke-width="1.5"/>
+  ${node("n-req", .35, `<rect class="bx" x="40" y="538" width="220" height="134" fill="#fff" stroke="${LN}" stroke-width="1"/>
     <path d="M73 572 H97 V590 H81 L74 597 Z" ${st}/>${bars(70, 615, [120, 150], G)}${person(260, 538)}
     ${lab(40, 712, "REQUEST")}${desc(40, 743, ["The order. What someone asks", "for in Slack, Notion, or Claude", "where the work starts."])}`)}
-  ${node("n-skill", .5, `<rect class="bx" x="300" y="288" width="219" height="153" fill="#fff" stroke="${K}" stroke-width="1.5"/>
+  ${node("n-skill", .5, `<rect class="bx" x="300" y="288" width="219" height="153" fill="#fff" stroke="${LN}" stroke-width="1"/>
     <rect x="314" y="304" width="192" height="24" fill="${BL}"/>
-    ${[["Sales deck", 1], ["Launch page"], ["Product screen"], ["Social post"]].map((r, i) => `<rect x="320" y="${311 + 27.5 * i}" width="8" height="8" ${r[1] ? `fill="${B}"` : `fill="none" stroke="${K}" stroke-width="1.3"`}/><text x="337" y="${320 + 27.5 * i}" font-size="15" fill="${r[1] ? B : K}">${r[0]}</text>`).join("")}
+    ${[["Sales deck", 1], ["Launch page"], ["Product screen"], ["Social post"]].map((r, i) => `<rect x="320" y="${311 + 27.5 * i}" width="8" height="8" ${r[1] ? `fill="${B}"` : `fill="none" stroke="${K}" stroke-width="1"`}/><text x="337" y="${320 + 27.5 * i}" font-size="15" fill="${r[1] ? B : K}">${r[0]}</text>`).join("")}
     <text x="314" y="424" font-family="'Fragment Mono',monospace" font-size="11" letter-spacing="1.5" fill="${T2}">+ MORE SKILLS</text>
     ${person(520, 287)}${lab(556, 310, "SKILLS")}${desc(556, 342, ["The recipes.", "Designers make one", "skill for each kind of", "work."])}`)}
-  ${node("n-fact", .6, `<rect class="bx" x="820" y="308" width="159" height="136" fill="#fff" stroke="${K}" stroke-width="1.5"/>
+  ${node("n-fact", .6, `<rect class="bx" x="820" y="308" width="159" height="136" fill="#fff" stroke="${LN}" stroke-width="1"/>
     <g transform="translate(865 352)" ${st}><ellipse rx="12" ry="4.5" cy="-9"/><path d="M-12 -9 V9 C-12 15 12 15 12 9 V-9"/><path d="M-12 0 C-12 6 12 6 12 0"/></g>
     ${bars(850, 386, [84, 108], G)}${person(980, 308)}${lab(1000, 359, "PRODUCT FACTS")}${desc(1000, 390, ["The ingredients. Names,", "prices and claims that", "are true today."])}`)}
-  ${node("n-ai", .7, `<rect class="bx" x="420" y="527" width="240" height="157" fill="${BL}" stroke="${B}" stroke-width="1.5"/>
+  ${node("n-ai", .7, `<rect class="bx" x="420" y="527" width="240" height="157" fill="${BL}" stroke="${B}" stroke-width="1"/>
     <g transform="translate(465 569)"><g class="spk2">${star(1.05)}</g></g>
     <g class="wbars">${bars(450, 604, [120, 154, 92], BB)}</g>${ai(660, 527, 0)}
     ${lab(420, 725, "AI BUILDS", B)}${desc(420, 762, ["Picks a skill and", "uses the facts"], 28)}`)}
-  ${node("n-chk", .85, `<rect class="bx" x="780" y="527" width="239" height="157" fill="#fff" stroke="${K}" stroke-width="1.5"/>
-    <g stroke="${B}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="ck" d="M811 563 L815 567 L822 559"/><path class="ck ck2" d="M811 576 L815 580 L822 572"/><path d="M827 563 H839 M827 577 H839"/></g>
+  ${node("n-chk", .85, `<rect class="bx" x="780" y="527" width="239" height="157" fill="#fff" stroke="${LN}" stroke-width="1"/>
+    <g stroke="${B}" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="ck" d="M811 563 L815 567 L822 559"/><path class="ck ck2" d="M811 576 L815 580 L822 572"/><path d="M827 563 H839 M827 577 H839"/></g>
     ${bars(810, 604, [120, 154, 92], G)}${ai(1019, 527, 1)}
     ${lab(780, 725, "CHECKS (EVALS)")}${desc(780, 762, ["Fails get fixed", "and rebuilt"], 28)}`)}
-  ${node("n-vol", 1, `<rect class="bx" x="1140" y="527" width="239" height="157" fill="#fff" stroke="${K}" stroke-width="1.5"/>
-    <g stroke="${B}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M1172 563 H1178 L1186 557 V581 L1178 575 H1172 Z"/><path class="wv" d="M1191 564 C1194 567 1194 571 1191 574"/><path class="wv wv2" d="M1195 560 C1200 565 1200 573 1195 578"/></g>
+  ${node("n-vol", 1, `<rect class="bx" x="1140" y="527" width="239" height="157" fill="#fff" stroke="${LN}" stroke-width="1"/>
+    <g stroke="${B}" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M1172 563 H1178 L1186 557 V581 L1178 575 H1172 Z"/><path class="wv" d="M1191 564 C1194 567 1194 571 1191 574"/><path class="wv wv2" d="M1195 560 C1200 565 1200 573 1195 578"/></g>
     ${bars(1170, 604, [120, 154, 92], G)}${ai(1380, 527, 2)}
     ${lab(1140, 725, "+ VOLUME")}${desc(1140, 762, ["How loud is it?"], 28)}`)}
-  ${node("n-ship", 1.15, `<rect class="halo" x="1530" y="316" width="260" height="179" fill="none" stroke="${B}" stroke-width="2" opacity="0"/>
-    <rect class="bx" x="1540" y="326" width="240" height="159" fill="${K}"/>
-    <rect x="1571" y="357" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M1577 370 L1582 375 L1591 365" fill="none" stroke="#fff" stroke-width="1.5"/>
-    ${bars(1570, 404, [120, 154, 92], "#5C5C5C")}${person(1780, 326)}
-    ${lab(1540, 525, "SHIPS", K)}${desc(1540, 562, ["Volume 1–3"], 28)}`)}
-  ${node("n-rev", 1.25, `<rect class="bx" x="1540" y="697" width="240" height="157" fill="#fff" stroke="${K}" stroke-width="1.5"/>
+  ${node("n-ship", 1.15, `<rect class="halo" x="1534" y="320" width="252" height="171" fill="none" stroke="${B}" stroke-width="1" opacity="0"/>
+    <rect class="bx" x="1540" y="326" width="240" height="159" fill="#fff" stroke="${LN}" stroke-width="1"/>
+    <rect x="1571" y="357" width="26" height="26" fill="none" stroke="${T1}" stroke-width="1"/><path d="M1577 370 L1582 375 L1591 365" fill="none" stroke="${B}" stroke-width="1.2"/>
+    ${bars(1570, 404, [120, 154, 92], G)}${person(1780, 326)}
+    ${lab(1540, 525, "SHIPS")}${desc(1540, 562, ["Volume 1–3"], 28)}`)}
+  ${node("n-rev", 1.25, `<rect class="bx" x="1540" y="697" width="240" height="157" fill="#fff" stroke="${LN}" stroke-width="1"/>
     <g transform="translate(1585 739)" ${st}><path d="M-14 0 C-8 -9 8 -9 14 0 C8 9 -8 9 -14 0Z"/><circle r="4.5"/></g>
     ${bars(1570, 774, [120, 154, 92], G)}${person(1780, 697)}
     ${lab(1540, 895, "+ DESIGNER REVIEWS")}${desc(1540, 932, ["Volume 4–5"], 28)}`)}
-  ${node("n-ask", 1.1, `<rect class="bx" x="420" y="850" width="240" height="136" fill="#fff" stroke="${K}" stroke-width="1.5"/>
+  ${node("n-ask", 1.1, `<rect class="bx" x="420" y="850" width="240" height="136" fill="#fff" stroke="${LN}" stroke-width="1"/>
     <path d="M455 899 L458 889 L471 876 L478 883 L465 896 Z M468 879 L475 886" ${st}/>
     ${bars(450, 930, [120, 150], G)}${person(660, 850)}
     ${lab(420, 1027, "+ ASK A DESIGNER")}<text x="680" y="893" font-size="19" fill="${T2}">When no skill fits</text>`)}
   <g class="a" style="--d:1.4s" font-size="19" fill="${T2}">
-    <g transform="translate(1298 1010)"><circle r="16" fill="${BL}" stroke="${B}" stroke-width="1.5"/>${star(.55)}</g><text x="1327" y="1017">AI does it</text>
-    <g transform="translate(1468 1010) scale(.73)"><circle r="22" fill="#fff" stroke="${K}" stroke-width="2"/><circle cy="-5" r="5.5" fill="none" stroke="${K}" stroke-width="2"/><path d="M-9.5 11 C-9.5 3 9.5 3 9.5 11" fill="none" stroke="${K}" stroke-width="2"/></g><text x="1497" y="1017">People own it</text>
+    <g transform="translate(1298 1010)"><circle r="16" fill="${BL}" stroke="${B}" stroke-width="1"/>${star(.55)}</g><text x="1327" y="1017">AI does it</text>
+    <g transform="translate(1468 1010) scale(.73)"><circle r="18" fill="#fff" stroke="${LN}" stroke-width="1"/><circle cy="-4" r="4.5" fill="none" stroke="${T1}" stroke-width="1"/><path d="M-8 9 C-8 2.5 8 2.5 8 9" fill="none" stroke="${T1}" stroke-width="1"/></g><text x="1497" y="1017">People own it</text>
     <text x="1660" y="1017" fill="${K}">+</text><text x="1686" y="1017">What DesignOS adds</text>
   </g>
 </svg>`;
@@ -619,53 +619,53 @@ const DOS = (() => {
 <svg viewBox="0 0 1920 1080" class="dos-svg" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">
   <g class="a" style="--d:.2s">
     <text x="1020" y="240" text-anchor="middle" font-family="'Fragment Mono',monospace" font-size="14" letter-spacing="2" fill="${T1}">+ WHEN THE LIST IS OFF, I UPDATE THE RULES</text>
-    <path class="dash" d="M380 288 V255 H1660 V326" fill="none" stroke="${K}" stroke-width="1.5" stroke-dasharray="7 7"/>
+    <path class="dash" d="M380 288 V255 H1660 V326" fill="none" stroke="${LN}" stroke-width="1" stroke-dasharray="7 7"/>
   </g>
-  <g class="a lines" style="--d:.3s" fill="none" stroke="${K}" stroke-width="1.5">
+  <g class="a lines" style="--d:.3s" fill="none" stroke="${LN}" stroke-width="1" stroke-dasharray="3 5">
     <path d="M380 441 V485 H540 V527"/><path d="M900 444 V485 H1260 V527"/>
     <path d="M260 605 H1460"/><path d="M1460 405 V775"/><path d="M1460 405 H1540"/><path d="M1460 775 H1540"/>
     <path d="M648 684 V850"/>
   </g>
   <g class="parts"></g>
-  ${node("n-req", .35, `<rect class="bx" x="40" y="538" width="220" height="134" fill="#fff" stroke="${K}" stroke-width="1.5"/>
+  ${node("n-req", .35, `<rect class="bx" x="40" y="538" width="220" height="134" fill="#fff" stroke="${LN}" stroke-width="1"/>
     <g ${st}><rect x="72" y="566" width="28" height="20"/><path d="M72 567 L86 578 L100 567"/></g>${bars(70, 615, [120, 150], G)}${person(260, 538)}
     ${lab(40, 712, "JOB ALERTS")}${desc(40, 743, ["LinkedIn alerts land in", "Gmail overnight. I set", "them up once."])}`)}
-  ${node("n-skill", .5, `<rect class="bx" x="300" y="288" width="219" height="153" fill="#fff" stroke="${K}" stroke-width="1.5"/>
+  ${node("n-skill", .5, `<rect class="bx" x="300" y="288" width="219" height="153" fill="#fff" stroke="${LN}" stroke-width="1"/>
     <rect x="314" y="304" width="192" height="24" fill="${BL}"/>
-    ${[["IC roles only", 1], ["$180K+ base"], ["NYC or remote"], ["Last 14 days"]].map((r, i) => `<rect x="320" y="${311 + 27.5 * i}" width="8" height="8" ${r[1] ? `fill="${B}"` : `fill="none" stroke="${K}" stroke-width="1.3"`}/><text x="337" y="${320 + 27.5 * i}" font-size="15" fill="${r[1] ? B : K}">${r[0]}</text>`).join("")}
+    ${[["IC roles only", 1], ["$180K+ base"], ["NYC or remote"], ["Last 14 days"]].map((r, i) => `<rect x="320" y="${311 + 27.5 * i}" width="8" height="8" ${r[1] ? `fill="${B}"` : `fill="none" stroke="${K}" stroke-width="1"`}/><text x="337" y="${320 + 27.5 * i}" font-size="15" fill="${r[1] ? B : K}">${r[0]}</text>`).join("")}
     <text x="314" y="424" font-family="'Fragment Mono',monospace" font-size="11" letter-spacing="1.5" fill="${T2}">+ MORE RULES</text>
     ${person(520, 287)}${lab(556, 310, "MY RULES")}${desc(556, 342, ["The filter. I write", "them, not the model.", "Skips, flags, pay floor."])}`)}
-  ${node("n-fact", .6, `<rect class="bx" x="820" y="308" width="159" height="136" fill="#fff" stroke="${K}" stroke-width="1.5"/>
+  ${node("n-fact", .6, `<rect class="bx" x="820" y="308" width="159" height="136" fill="#fff" stroke="${LN}" stroke-width="1"/>
     <g ${st}><path d="M855 337 H872 L880 345 V367 H855 Z"/><path d="M872 337 V345 H880"/></g>
     ${bars(850, 386, [84, 108], G)}${person(980, 308)}${lab(1000, 359, "MASTER RESUME")}${desc(1000, 390, ["The source of truth.", "Every tailored line", "has to trace to it."])}`)}
-  ${node("n-ai", .7, `<rect class="bx" x="420" y="527" width="240" height="157" fill="${BL}" stroke="${B}" stroke-width="1.5"/>
+  ${node("n-ai", .7, `<rect class="bx" x="420" y="527" width="240" height="157" fill="${BL}" stroke="${B}" stroke-width="1"/>
     <g transform="translate(465 569)"><g class="spk2">${star(1.05)}</g></g>
     <g class="wbars">${bars(450, 604, [120, 154, 92], BB)}</g>${ai(660, 527, 0)}
     ${lab(420, 725, "JI JR SORTS", B)}${desc(420, 762, ["Reads, verifies and", "scores every job at 7:45"], 28)}`)}
-  ${node("n-pick", .85, `<rect class="bx" x="780" y="527" width="239" height="157" fill="#fff" stroke="${K}" stroke-width="1.5"/>
+  ${node("n-pick", .85, `<rect class="bx" x="780" y="527" width="239" height="157" fill="#fff" stroke="${LN}" stroke-width="1"/>
     <g ${st}><path d="M812 556 L812 582 L819 575 L824 586 L828 584 L823 573 L832 573 Z"/></g>
     ${bars(810, 604, [120, 154, 92], G)}${person(1019, 527)}
     ${lab(780, 725, "I PICK")}${desc(780, 762, ["“Yes to 1 and 3,” in", "a chat on my Mac"], 28)}`)}
-  ${node("n-tail", 1, `<rect class="bx" x="1140" y="527" width="239" height="157" fill="#fff" stroke="${K}" stroke-width="1.5"/>
-    <g stroke="${B}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M1172 556 H1189 L1197 564 V586 H1172 Z"/><path class="ck" d="M1178 573 L1183 578 L1191 569"/></g>
+  ${node("n-tail", 1, `<rect class="bx" x="1140" y="527" width="239" height="157" fill="#fff" stroke="${LN}" stroke-width="1"/>
+    <g stroke="${B}" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M1172 556 H1189 L1197 564 V586 H1172 Z"/><path class="ck" d="M1178 573 L1183 578 L1191 569"/></g>
     <g class="wbars">${bars(1170, 604, [120, 154, 92], G)}</g>${ai(1380, 527, 1)}
     ${lab(1140, 725, "TAILOR")}${desc(1140, 762, ["Resume and letter,", "then the truth check"], 28)}`)}
-  ${node("n-ship", 1.15, `<rect class="halo" x="1530" y="316" width="260" height="179" fill="none" stroke="${B}" stroke-width="2" opacity="0"/>
-    <rect class="bx" x="1540" y="326" width="240" height="159" fill="${K}"/>
-    <rect x="1571" y="357" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M1577 370 L1582 375 L1591 365" fill="none" stroke="#fff" stroke-width="1.5"/>
-    ${bars(1570, 404, [120, 154, 92], "#5C5C5C")}${person(1780, 326)}
-    ${lab(1540, 525, "I APPLY", K)}${desc(1540, 562, ["The last click is mine"], 28)}`)}
-  ${node("n-rev", 1.25, `<rect class="bx" x="1540" y="697" width="240" height="157" fill="#fff" stroke="${K}" stroke-width="1.5"/>
+  ${node("n-ship", 1.15, `<rect class="halo" x="1534" y="320" width="252" height="171" fill="none" stroke="${B}" stroke-width="1" opacity="0"/>
+    <rect class="bx" x="1540" y="326" width="240" height="159" fill="#fff" stroke="${LN}" stroke-width="1"/>
+    <rect x="1571" y="357" width="26" height="26" fill="none" stroke="${T1}" stroke-width="1"/><path d="M1577 370 L1582 375 L1591 365" fill="none" stroke="${B}" stroke-width="1.2"/>
+    ${bars(1570, 404, [120, 154, 92], G)}${person(1780, 326)}
+    ${lab(1540, 525, "I APPLY")}${desc(1540, 562, ["The last click is mine"], 28)}`)}
+  ${node("n-rev", 1.25, `<rect class="bx" x="1540" y="697" width="240" height="157" fill="#fff" stroke="${LN}" stroke-width="1"/>
     <g ${st}><rect x="1571" y="727" width="30" height="24"/><path d="M1571 735 H1601 M1571 743 H1601 M1582 727 V751"/></g>
     ${bars(1570, 774, [120, 154, 92], G)}${ai(1780, 697, 2)}
     ${lab(1540, 895, "TRACKER")}${desc(1540, 932, ["Updates itself from replies"], 28)}`)}
-  ${node("n-ask", 1.1, `<rect class="bx" x="420" y="850" width="240" height="136" fill="#fff" stroke="${K}" stroke-width="1.5"/>
+  ${node("n-ask", 1.1, `<rect class="bx" x="420" y="850" width="240" height="136" fill="#fff" stroke="${LN}" stroke-width="1"/>
     <g ${st}><circle cx="463" cy="885" r="9"/><path d="M470 892 L478 900"/></g>
     ${bars(450, 930, [120, 150], G)}${person(660, 850)}
     ${lab(420, 1027, "CHECK ON LINKEDIN")}<text x="680" y="893" font-size="19" fill="${T2}">When a job can’t be verified</text>`)}
   <g class="a" style="--d:1.4s" font-size="19" fill="${T2}">
-    <g transform="translate(1468 1010)"><circle r="16" fill="${BL}" stroke="${B}" stroke-width="1.5"/>${star(.55)}</g><text x="1497" y="1017">Ji JR does it</text>
-    <g transform="translate(1668 1010) scale(.73)"><circle r="22" fill="#fff" stroke="${K}" stroke-width="2"/><circle cy="-5" r="5.5" fill="none" stroke="${K}" stroke-width="2"/><path d="M-9.5 11 C-9.5 3 9.5 3 9.5 11" fill="none" stroke="${K}" stroke-width="2"/></g><text x="1697" y="1017">I own it</text>
+    <g transform="translate(1468 1010)"><circle r="16" fill="${BL}" stroke="${B}" stroke-width="1"/>${star(.55)}</g><text x="1497" y="1017">Ji JR does it</text>
+    <g transform="translate(1668 1010) scale(.73)"><circle r="18" fill="#fff" stroke="${LN}" stroke-width="1"/><circle cy="-4" r="4.5" fill="none" stroke="${T1}" stroke-width="1"/><path d="M-8 9 C-8 2.5 8 2.5 8 9" fill="none" stroke="${T1}" stroke-width="1"/></g><text x="1697" y="1017">I own it</text>
   </g>
 </svg>`;
 
@@ -686,7 +686,7 @@ const DOS = (() => {
     const parts = [], rings = [];
     const mk = (route, o = {}) => {
       const c = document.createElementNS(NS, "circle");
-      const r = o.r || (4.5 + Math.random() * 5);
+      const r = o.r || (2.6 + Math.random() * 3.6);
       c.setAttribute("r", r); layer.appendChild(c);
       parts.push({ c, route, s: 0, fate: route === "ship" || route === "rev" ? GATES.findIndex((g, k) => Math.random() < C.drop[k]) : -1, v: o.v || (210 + Math.random() * 110), a: o.a || (.45 + Math.random() * .5), r, blue: !!o.blue, gate: -1, done: false, small: !!o.small });
     };
