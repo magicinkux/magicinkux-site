@@ -154,6 +154,32 @@ h2{font-size:clamp(26px,2.6vw,36px);line-height:1.12}
 .toc:hover li .rw{opacity:.4}
 .toc li .rw:hover{opacity:1;transform:translateX(10px);color:var(--fg)}
 .toc.archive li .rw:hover{color:var(--fg)}
+/* Output library tiles: playful motion */
+.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.fx .rip,.fx .rain,.fx .beam{opacity:0}
+.fx .rip{transform-origin:1306px 236px}
+.fx .orb{transform-origin:1628px 487px;opacity:.6}
+.fx .tw{opacity:.3}
+@media (prefers-reduced-motion:no-preference){
+  .fxw.in .fz{animation:lwZoom 14s ease-in-out infinite alternate}
+  .fxw.in .fz2{animation-duration:10s;animation-delay:-3s}
+  .fxw.in .fdrift{animation:fxDrift 42s linear infinite}
+  .fxw.in .fdrift.f2{animation:fxDrift2 16s linear infinite}
+  .fxw.in .rip{animation:fxRip 4.5s cubic-bezier(.2,.7,.2,1) infinite;animation-delay:calc(var(--i) * 1.5s)}
+  .fxw.in .wl{animation:fxWave 2.6s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -.16s)}
+  .fxw.in .rain{animation:fxRain 2.4s cubic-bezier(.5,0,.8,.6) infinite;animation-delay:calc(var(--i) * -.53s)}
+  .fxw.in .beam{animation:fxBeam 7s ease-in-out infinite 1s}
+  .fxw.in .tw{animation:fxTw 2.4s ease-in-out infinite;animation-delay:calc(var(--i) * .1s)}
+  .fxw.in .orb{animation:fxOrb 3.4s ease-in-out infinite}
+}
+@keyframes fxDrift{to{transform:translateX(-412px)}}
+@keyframes fxDrift2{to{transform:translateX(-120px)}}
+@keyframes fxRip{0%{transform:scale(.12);opacity:0}12%{opacity:.85}100%{transform:scale(1.45);opacity:0}}
+@keyframes fxWave{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
+@keyframes fxRain{0%{transform:translateY(0);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translateY(190px);opacity:0}}
+@keyframes fxBeam{0%{transform:translateX(0);opacity:0}25%{opacity:.4}55%,100%{transform:translateX(140px);opacity:0}}
+@keyframes fxTw{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes fxOrb{0%,100%{transform:scale(.85);opacity:.55}50%{transform:scale(1.25);opacity:1}}
 /* Living L windows on LUMA output images */
 .lwin{position:relative;overflow:hidden}
 .lw{position:absolute;inset:0;overflow:hidden;pointer-events:none}
@@ -865,6 +891,7 @@ function media(src, alt, cls){
   const m = /^slide:([a-z0-9-]+):(\w+)$/.exec(src);
   if (m && SLIDES[m[1]] && SLIDES[m[1]][m[2]]) { slideFonts(); return SLIDES[m[1]][m[2]]().replace('<figure class="sl', `<figure class="${cls} sl`); }
   if (LWINS[src]) return lwin(src, alt, cls);
+  if (FX[src]) return `<div class="${cls} lwin fxw" role="img" aria-label="${esc(alt)}"><img src="${src}" alt="" loading="lazy" style="display:block;width:100%;height:auto">${FX[src](src)}</div>`;
   return img(src, alt, cls);
 }
 function runFlap(el){
@@ -880,6 +907,48 @@ function runFlap(el){
     setTimeout(tick, 120 * i);
   });
 }
+const FX = {
+  "images/designos/designos-04.jpg": src => {
+    const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const cloud = (cx, cy, s, o = .9) => `<g transform="translate(${cx} ${cy}) scale(${s})" opacity="${o}"><ellipse rx="22" ry="9" fill="#fff"/><ellipse cx="-10" cy="-5" rx="11" ry="9" fill="#fff"/><ellipse cx="7" cy="-8" rx="13" ry="11" fill="#fff"/><ellipse cx="18" cy="-2" rx="9" ry="7" fill="#fff"/></g>`;
+    const dashX = [783, 798, 813, 828, 843, 858, 873, 888, 903, 918, 933, 948, 963, 978];
+    const dots = [[1528, 590], [1533, 574], [1540, 558], [1549, 543], [1560, 528], [1572, 516], [1650, 484], [1665, 484], [1680, 485], [1695, 486], [1710, 488], [1721, 492], [1731, 496], [1742, 502], [1752, 508], [1762, 515], [1770, 523], [1778, 532], [1786, 540], [1793, 550], [1799, 560], [1804, 571], [1809, 582], [1812, 593]];
+    const lines = Array.from({ length: 14 }, (_, i) => `<path class="wl" style="--i:${i}" d="M1624 ${172 + 5 * i} C1710 ${171 + 5 * i} 1790 ${175 + 5.6 * i} 1882 ${199 + 6.9 * i}" fill="none" stroke="#1d2230" stroke-width="1.6"/>`).join("");
+    return `<svg class="fx" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <clipPath id="fxA"><rect x="772" y="140" width="212" height="210"/></clipPath>
+    <clipPath id="fxB"><rect x="1220" y="140" width="212" height="210"/></clipPath>
+    <clipPath id="fxC"><rect x="1612" y="156" width="270" height="146"/></clipPath>
+    <clipPath id="fxD"><path d="M762 426 H984 V590 H802 V496 H762 Z"/></clipPath>
+    <clipPath id="fxE"><rect x="1290" y="425" width="63" height="95"/></clipPath>
+    <clipPath id="fxF"><rect x="1456" y="403" width="424" height="211"/></clipPath>
+    <filter id="fxBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <radialGradient id="fxGlow"><stop offset="0" stop-color="#cfe6ff" stop-opacity=".95"/><stop offset=".45" stop-color="#9cc8f0" stop-opacity=".5"/><stop offset="1" stop-color="#9cc8f0" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g clip-path="url(#fxA)">
+    <g class="fz" style="transform-origin:878px 245px"><image href="${src}" width="1920" height="1080" preserveAspectRatio="none"/></g>
+    <g filter="url(#fxBlur)"><g class="fdrift">${cloud(760, 175, .9)}${cloud(880, 205, .7, .8)}${cloud(980, 165, .8)}${cloud(1072, 205, .7, .8)}${cloud(1172, 175, .9)}</g></g>
+  </g>
+  <g clip-path="url(#fxB)" fill="none" stroke="#c9d3ff" stroke-width="1.4">
+    ${[0, 1, 2].map(i => `<ellipse class="rip" style="--i:${i}" cx="1306" cy="236" rx="120" ry="70"/>`).join("")}
+  </g>
+  ${rm ? "" : `  <g clip-path="url(#fxC)"><rect x="1612" y="156" width="270" height="146" fill="rgb(156,203,229)"/>${lines}</g>
+  <g clip-path="url(#fxD)"><rect x="762" y="426" width="222" height="164" fill="rgb(246,245,241)"/>
+    ${dashX.map((x, i) => `<rect class="rain" style="--i:${i}" x="${x}" y="410" width="2.6" height="10" fill="#8f8f8f"/>`).join("")}</g>
+`}
+  <g clip-path="url(#fxE)">
+    <g class="fz fz2" style="transform-origin:1321px 472px"><image href="${src}" width="1920" height="1080" preserveAspectRatio="none"/></g>
+    <g filter="url(#fxBlur)"><g class="fdrift f2">${cloud(1270, 446, .45, .8)}${cloud(1330, 462, .35, .7)}${cloud(1390, 446, .45, .8)}</g></g>
+    <rect class="beam" x="1250" y="425" width="30" height="95" fill="#fff" opacity="0"/>
+  </g>
+  <g clip-path="url(#fxF)">
+    ${dots.map((d, i) => `<circle class="tw" style="--i:${i}" cx="${d[0]}" cy="${d[1]}" r="2.6" fill="#fff"/>`).join("")}
+    <circle class="orb" cx="1628" cy="487" r="34" fill="url(#fxGlow)"/>
+    ${rm ? "" : `<circle r="3.6" fill="#fff" filter="url(#fxBlur)"><animateMotion dur="5.5s" repeatCount="indefinite" path="M1528 590 C1540 520 1580 486 1650 484 C1740 484 1800 520 1812 594" keyPoints="0;1;1" keyTimes="0;.8;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.06;.74;.8;1" dur="5.5s" repeatCount="indefinite"/></circle>`}
+  </g>
+</svg>`;
+  }
+};
 const LWINS = {
   "images/designos/designos-03.jpg": [
     { bar: [1011, 181, 1077, 373], foot: [1011, 373, 1205, 437] },
