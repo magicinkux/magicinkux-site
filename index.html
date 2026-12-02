@@ -178,6 +178,9 @@ h2{font-size:clamp(26px,2.6vw,36px);line-height:1.12}
 .sl .frm i{position:absolute;display:block;background:#555}
 .sl .frm i.w{background:#fff}
 .sl .cut{text-decoration:line-through;color:#808080}
+.sl .flap{display:flex;gap:calc(4*var(--u));line-height:1;font-variant-numeric:tabular-nums;perspective:calc(400*var(--u))}
+.sl .fd{position:relative;display:block;width:calc(34*var(--u));padding:calc(6*var(--u)) 0;text-align:center;background:#1C1C1C;border-radius:calc(4*var(--u));transform-origin:50% 50%}
+.sl .fd::after{content:"";position:absolute;left:0;right:0;top:50%;height:calc(2*var(--u));margin-top:calc(-1*var(--u));background:#0A0A0A}
 .sl .av{display:inline-flex;align-items:center;justify-content:center;width:calc(28*var(--u));height:calc(28*var(--u));background:#0A0A0A;color:#fff;border-radius:calc(4*var(--u));font-family:'Fragment Mono',monospace;font-size:calc(10*var(--u))}
 @media (prefers-reduced-motion:no-preference){
   .sl .a{transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
@@ -484,7 +487,7 @@ const SLIDES = (() => {
     `<div class="box a" style="${pos(72, y, 776, 106)}background:#0A0A0A;--d:${d}s">` +
     `<div style="position:absolute;left:${u(28)};top:${u(22)};${fs(21)}">${t}</div>` +
     `<div class="g1" style="position:absolute;left:${u(28)};top:${u(60)};${fs(15)}">${sub}</div>` +
-    `<div style="position:absolute;right:${u(64)};top:${u(26)};${fs(44)}line-height:1;font-variant-numeric:tabular-nums">${fit}</div>` +
+    `<div class="flap" data-flap="${fit}" style="position:absolute;right:${u(64)};top:${u(20)};${fs(44)}" aria-label="Fit ${fit}">${String(fit).split("").map(c => `<span class="fd" aria-hidden="true">${c}</span>`).join("")}</div>` +
     `<div class="mono g1" style="position:absolute;right:${u(28)};top:${u(28)};${fs(10)}">Fit</div></div>`;
   s[4] = () => S(4, 0, "How It Works", title("How It Works", "Two runs every weekday") +
     `<div class="box a" style="${pos(40, 473, 840, 559)}--d:.2s"></div>` +
@@ -603,6 +606,19 @@ function media(src, alt, cls){
   if (m && SLIDES[m[1]] && SLIDES[m[1]][m[2]]) { slideFonts(); return SLIDES[m[1]][m[2]]().replace('<figure class="sl', `<figure class="${cls} sl`); }
   return img(src, alt, cls);
 }
+function runFlap(el){
+  const target = el.dataset.flap, cells = [...el.querySelectorAll(".fd")];
+  cells.forEach((c, i) => {
+    let left = 9 + i * 5 + Math.floor(Math.random() * 4);
+    const tick = () => {
+      left--;
+      c.textContent = left > 0 ? Math.floor(Math.random() * 10) : target[i];
+      if (c.animate) c.animate([{transform:"rotateX(-80deg)", filter:"brightness(.5)"},{transform:"rotateX(0)", filter:"none"}], {duration: 80, easing:"ease-out"});
+      if (left > 0) setTimeout(tick, 70 + (left < 4 ? (4 - left) * 35 : 0));
+    };
+    setTimeout(tick, 120 * i);
+  });
+}
 let revealIO = null;
 function revealOnScroll(){
   if (revealIO) { revealIO.disconnect(); revealIO = null; }
@@ -618,6 +634,14 @@ function revealOnScroll(){
     }
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
   els.forEach(el => { el.classList.add("rv"); revealIO.observe(el); });
+  const flaps = [...document.querySelectorAll(".sl .flap")];
+  if (flaps.length) {
+    const fIO = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; fIO.unobserve(e.target);
+      setTimeout(() => runFlap(e.target), 400 + flaps.indexOf(e.target) % 3 * 250);
+    }), { threshold: 0.6 });
+    flaps.forEach(f => fIO.observe(f));
+  }
   rows.forEach(el => { el.classList.add("dv"); revealIO.observe(el); });
 }
 let countIO = null;
