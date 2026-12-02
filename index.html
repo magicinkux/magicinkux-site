@@ -156,7 +156,7 @@ h2{font-size:clamp(26px,2.6vw,36px);line-height:1.12}
 .toc.archive li .rw:hover{color:var(--fg)}
 /* Output library tiles: playful motion */
 .fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
-.fx .rip,.fx .rain,.fx .beam{opacity:0}
+.fx .rip,.fx .rain{opacity:0}
 .fx .rip{transform-origin:1306px 236px}
 .fx .orb{transform-origin:1628px 487px;opacity:.6}
 .fx .tw{opacity:.3}
@@ -168,7 +168,6 @@ h2{font-size:clamp(26px,2.6vw,36px);line-height:1.12}
   .fxw.in .rip{animation:fxRip 4.5s cubic-bezier(.2,.7,.2,1) infinite;animation-delay:calc(var(--i) * 1.5s)}
   .fxw.in .wl{animation:fxWave 2.6s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -.16s)}
   .fxw.in .rain{animation:fxRain 2.4s cubic-bezier(.5,0,.8,.6) infinite;animation-delay:calc(var(--i) * -.53s)}
-  .fxw.in .beam{animation:fxBeam 7s ease-in-out infinite 1s}
   .fxw.in .tw{animation:fxTw 2.4s ease-in-out infinite;animation-delay:calc(var(--i) * .1s)}
   .fxw.in .orb{animation:fxOrb 3.4s ease-in-out infinite}
 }
@@ -177,7 +176,6 @@ h2{font-size:clamp(26px,2.6vw,36px);line-height:1.12}
 @keyframes fxRip{0%{transform:scale(.12);opacity:0}12%{opacity:.85}100%{transform:scale(1.45);opacity:0}}
 @keyframes fxWave{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
 @keyframes fxRain{0%{transform:translateY(0);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translateY(190px);opacity:0}}
-@keyframes fxBeam{0%{transform:translateX(0);opacity:0}25%{opacity:.4}55%,100%{transform:translateX(140px);opacity:0}}
 @keyframes fxTw{0%,100%{opacity:.25}50%{opacity:1}}
 @keyframes fxOrb{0%,100%{transform:scale(.85);opacity:.55}50%{transform:scale(1.25);opacity:1}}
 /* Living L windows on LUMA output images */
@@ -939,7 +937,6 @@ const FX = {
   <g clip-path="url(#fxE)">
     <g class="fz fz2" style="transform-origin:1321px 472px"><image href="${src}" width="1920" height="1080" preserveAspectRatio="none"/></g>
     <g filter="url(#fxBlur)"><g class="fdrift f2">${cloud(1270, 446, .45, .8)}${cloud(1330, 462, .35, .7)}${cloud(1390, 446, .45, .8)}</g></g>
-    <rect class="beam" x="1250" y="425" width="30" height="95" fill="#fff" opacity="0"/>
   </g>
   <g clip-path="url(#fxF)">
     ${dots.map((d, i) => `<circle class="tw" style="--i:${i}" cx="${d[0]}" cy="${d[1]}" r="2.6" fill="#fff"/>`).join("")}
