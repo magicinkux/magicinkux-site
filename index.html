@@ -85,10 +85,16 @@ h2{font-size:clamp(26px,2.6vw,36px);line-height:1.12}
   .dec li.dv>span+span{transition-delay:calc(var(--d,0s) + .28s)}
   .dec li.dv.in::before{transform:none}
   .dec li.dv.in>span{opacity:1;transform:none}
+  .cols section.dv{border-top-color:transparent}
+  .cols section.dv::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--rule);transform:scaleX(0);transform-origin:left center;transition:transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+  .cols section.dv>*{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0s) + .15s)}
+  .cols section.dv>p{transition-delay:calc(var(--d,0s) + .3s)}
+  .cols section.dv.in::before{transform:none}
+  .cols section.dv.in>*{opacity:1;transform:none}
 }
 .pdf{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .cols{margin-top:72px;row-gap:32px}
-.cols section{min-width:0}
+.cols section{min-width:0;position:relative;border-top:1px solid var(--rule);padding-top:14px}
 .cols h3{font-size:clamp(18px,1.5vw,22px);font-weight:400;margin:0 0 12px;line-height:1.15}
 .cols p{margin:0;font-size:12px;line-height:1.5;max-width:36ch}
 .cols .s1{grid-column:5/8}.cols .s2{grid-column:8/11}.cols .s3{grid-column:11/13}
@@ -602,12 +608,12 @@ function revealOnScroll(){
   if (revealIO) { revealIO.disconnect(); revealIO = null; }
   if (!window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const els = [...document.querySelectorAll(".gallery > *, .cover.sl, .sl .sub")];
-  const rows = [...document.querySelectorAll(".dec li")];
+  const rows = [...document.querySelectorAll(".dec li, .cols section")];
   if (!els.length && !rows.length) return;
   revealIO = new IntersectionObserver(entries => {
     let n = 0;
     for (const e of entries) if (e.isIntersecting) {
-      if (e.target.classList.contains("dv")) e.target.style.setProperty("--d", (n++ * .14).toFixed(2) + "s");
+      if (e.target.classList.contains("dv")) e.target.style.setProperty("--d", (n++ * (e.target.tagName === "SECTION" ? .22 : .14)).toFixed(2) + "s");
       e.target.classList.add("in"); revealIO.unobserve(e.target);
     }
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
