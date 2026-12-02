@@ -550,7 +550,7 @@ const DOS = (() => {
       const c = document.createElementNS(NS, "circle");
       const r = o.r || (4.5 + Math.random() * 5);
       c.setAttribute("r", r); layer.appendChild(c);
-      parts.push({ c, route, s: 0, v: o.v || (150 + Math.random() * 90), a: o.a || (.45 + Math.random() * .5), r, blue: !!o.blue, gate: -1, done: false, small: !!o.small });
+      parts.push({ c, route, s: 0, v: o.v || (210 + Math.random() * 110), a: o.a || (.45 + Math.random() * .5), r, blue: !!o.blue, gate: -1, done: false, small: !!o.small });
     };
     const ring = () => {
       const c = document.createElementNS(NS, "circle");
@@ -563,14 +563,14 @@ const DOS = (() => {
       const dt = Math.min(.05, last ? (now - last) / 1000 : 0); last = now; clock += dt;
       if (clock >= nextMain) {
         const burst = Math.random() < .3 ? 3 + Math.floor(Math.random() * 2) : 1;
-        for (let i = 0; i < burst; i++) mk(Math.random() < .72 ? "ship" : "rev", { v: 150 + Math.random() * 90 - i * 18 });
+        for (let i = 0; i < burst; i++) mk(Math.random() < .72 ? "ship" : "rev", { v: 210 + Math.random() * 110 - i * 22 });
         if (burst > 1 || Math.random() < .35) ring();
         pulse("n-req", 300);
         nextMain = clock + .2 + Math.random() * .32;
       }
-      if (clock >= nextFeed) { mk(Math.random() < .5 ? "s" : "f", { r: 3.5 + Math.random() * 3, v: 120 + Math.random() * 60, a: .5 }); nextFeed = clock + .5 + Math.random() * .6; }
-      if (clock >= nextLoop) { mk("loop", { r: 4.5, v: 260, a: .75, blue: true }); nextLoop = clock + 2.2 + Math.random() * 1.6; }
-      if (clock >= nextAsk) { mk("ask", { r: 5.5, v: 170, a: .85 }); nextAsk = clock + 3.5 + Math.random() * 3; }
+      if (clock >= nextFeed) { mk(Math.random() < .5 ? "s" : "f", { r: 3.5 + Math.random() * 3, v: 170 + Math.random() * 70, a: .5 }); nextFeed = clock + .5 + Math.random() * .6; }
+      if (clock >= nextLoop) { mk("loop", { r: 4.5, v: 340, a: .75, blue: true }); nextLoop = clock + 2.2 + Math.random() * 1.6; }
+      if (clock >= nextAsk) { mk("ask", { r: 5.5, v: 230, a: .85 }); nextAsk = clock + 3.5 + Math.random() * 3; }
       for (let i = parts.length - 1; i >= 0; i--) {
         const q = parts[i], g = geo[q.route];
         let f = 1;
