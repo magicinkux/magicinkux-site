@@ -409,7 +409,8 @@ const WORK = [
    goal:"Hand the legwork to an agent, keep the two decisions that matter, picking the job and clicking Apply, and never let it claim something I haven't done.",
    process:"I built it around my real morning: Gmail on my phone at 7:45, my Mac once I'm home. I tested every piece on real data before scheduling anything.",
    decisions:["Two human gates. Ji JR never picks a job or submits an application for me.", "The rules come from me, not the model: IC roles only, a pay floor, NYC or remote, nothing older than two weeks.", "Every job card shows why it fits and what to watch out for, not just a score.", "LinkedIn blocks automated reading, so each job is verified on the company's careers page or Built In.", "Each yes gets its own resume frame in Figma. Only the text changes; the master is never edited.", "A separate truth check cuts any line my master resume can't back up.", "A tracker updates itself from confirmation, recruiter and rejection emails."],
-   result:"Running every weekday from Dec 2, 2026: a job list at 7:45, a tailoring chat on my Mac at 8:50, and resumes and cover letters filed by date and company. Goals, not results yet: about 20 minutes a morning instead of two to three hours. I'm tracking hours saved, jobs reviewed against applied, and recruiter responses.",
+   result:"Running every weekday from Dec 2, 2026: a job list at 7:45, a tailoring chat on my Mac at 8:50, and resumes and cover letters filed by date and company. On day one, my morning took about 2 hours instead of the usual 3, and I sent 7 tailored applications in that time. I'm tracking hours saved, jobs reviewed against applied, and recruiter responses.",
+   stats:[["1 hr","Saved on day one"],["2 hrs","Morning, usually 3"],["7","Applications on day one"]],
    learn:"The design work isn't what the agent does. It's where it stops and hands the decision back.",
    images:["slide:jijr:2", "slide:jijr:3", "slide:jijr:flow", ...Array.from({length:10}, (_,k) => "slide:jijr:" + (k+4))],
    pdf:"pdfs/jijr-case-study.pdf", pdfLabel:"Full deck (PDF)"},
@@ -904,7 +905,8 @@ const SLIDES = (() => {
     numbered([["LinkedIn blocks bots", "Verify on public pages"], ["Only my Mac saves files", "Tailoring waits for 8:50"], ["Figma was blocked", "I allowed one domain"], ["I’m out until 8:45", "The schedule moved"]]));
 
   s[12] = () => S(12, 0, "Knowing It Works", title("Knowing It Works", "What I’m tracking from Dec 2") +
-    table("Measure", "Why it matters", [["Hours per morning", "Did I get my time back?"], ["Jobs reviewed vs. applied", "Is the triage sharp?"], ["Recruiter responses", "Is the tailoring working?"], ["Truth-check cuts", "How often it overreached"]]));
+    table("Measure", "Why it matters", [["Hours per morning", "Did I get my time back?"], ["Jobs reviewed vs. applied", "Is the triage sharp?"], ["Recruiter responses", "Is the tailoring working?"], ["Truth-check cuts", "How often it overreached"]]) +
+    stat("1 hr", "Saved on day one", "2 hrs instead of 3, with 7 applications sent.", 881, 1.1));
 
   s[13] = () => S(13, 0, "The Takeaway", title("The Takeaway", "(Designing for AI)") +
     A("The design work isn’t what the agent does. It’s where it stops and hands the decision back.", 990, 140, 870, "", .2, fs(50) + "line-height:1.18;letter-spacing:-.01em") +
