@@ -34,7 +34,7 @@ For any task that touches UI, styling, motion, layout or copy tone:
 ## Content structure
 - Content lives in the `ME`, `WORK` and `LINES` constants at the top of the script. Edit there first.
 - Index: rotating "I'm Ji, a UX designer who…" headline, magic ink quote, 1.0 Selected work, 2.0 Archive.
-- Selected work (full case studies): DesignOS (concept, first), Chase Core Card MVP, Chase OVD Wallet Evolution, Mercedes-Benz Inventory, Mercedes-Benz Build Your Own.
+- Selected work (full case studies): DesignOS (concept, first), Ji JR (AI agent, in daily use), Chase Core Card MVP, Chase OVD Wallet Evolution, Mercedes-Benz Inventory, Mercedes-Benz Build Your Own.
 - Archive (images only): Pilot Flying J, Nike+ Fuel Apple Watch, Nike+ AR, Nike+ Connected Jersey, Nike+ Retail Touch Points.
 - About and Contact views.
 
