@@ -337,8 +337,8 @@ const WORK = [
    decisions:["Designers write the skills and product facts. The AI only builds inside them.", "Every piece of work gets a volume from 1 to 5. Quiet work ships on its own; loud work gets a designer's review.", "The AI checks every draft for accessibility, system use, voice, product truth and recognition before anyone sees it.", "Requests arrive where work already starts, in Slack, Notion and Claude. There is no new tool to learn.", "The AI makes several options, the requester picks one, and a designer approves anything loud.", "Every step shows up in a visible trace, and every draft stays editable.", "For LUMA, I designed a solid L that frames a window of mountain air and changes with the time of day and the air quality."],
    result:"A full system design for how DesignOS takes in, builds, checks and routes work, plus a complete LUMA identity and the campaign the AI built from it. Goals for a first pilot, not results: 60% of work self-served, 10 minutes or less to an editable draft, and 70% of designer time on new ideas.",
    learn:"I don't design every screen. I design the system that helps everyone design well.",
-   afterStory:"slide:designos:2",
-   images:imgs("designos", 14).slice(2),
+   noCover:true,
+   images:["slide:designos:2", ...imgs("designos", 14).slice(2)],
    pdf:"pdfs/designos-case-study.pdf", pdfLabel:"Full deck (PDF)"},
   {slug:"jijr", title:"Ji JR", type:"AI agent", year:"2026",
    ctx:["Personal project, in daily use","Designer and builder","Designing for AI","Agent workflow across Gmail, Figma and a tracker","Built with Claude, no custom code"],
@@ -953,7 +953,7 @@ function animateCounts(){
 }
 function caseView(i){
   const w = WORK[i], prev = (i-1+WORK.length)%WORK.length, next = (i+1)%WORK.length;
-  const [cover, ...rest] = w.afterStory ? [null, ...w.images] : w.images;
+  const [cover, ...rest] = w.noCover ? [null, ...w.images] : w.images;
   const top = cover ? media(cover, w.title + " — image 1", "cover") : "";
   const story = w.lede ? `
   <div class="g" style="margin-top:72px"><div class="col-l">Story</div><div class="col-main"><h2>${esc(w.lede)}</h2></div></div>
