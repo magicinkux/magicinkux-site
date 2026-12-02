@@ -77,6 +77,15 @@ h2{font-size:clamp(26px,2.6vw,36px);line-height:1.12}
 .dec{list-style:none;margin:0;padding:0;font-size:clamp(15px,1.25vw,18px);line-height:1.35;max-width:760px}
 .dec li{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--rule)}
 .dec li span:first-child{font-variant-numeric:tabular-nums;color:var(--dim)}
+.dec li{position:relative}
+@media (prefers-reduced-motion:no-preference){
+  .dec li.dv{border-top-color:transparent}
+  .dec li.dv::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--rule);transform:scaleX(0);transform-origin:left center;transition:transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+  .dec li.dv>span{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0s) + .15s)}
+  .dec li.dv>span+span{transition-delay:calc(var(--d,0s) + .28s)}
+  .dec li.dv.in::before{transform:none}
+  .dec li.dv.in>span{opacity:1;transform:none}
+}
 .pdf{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .cols{margin-top:72px;row-gap:32px}
 .cols section{min-width:0}
@@ -593,11 +602,17 @@ function revealOnScroll(){
   if (revealIO) { revealIO.disconnect(); revealIO = null; }
   if (!window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const els = [...document.querySelectorAll(".gallery > *, .cover.sl, .sl .sub")];
-  if (!els.length) return;
+  const rows = [...document.querySelectorAll(".dec li")];
+  if (!els.length && !rows.length) return;
   revealIO = new IntersectionObserver(entries => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); }
+    let n = 0;
+    for (const e of entries) if (e.isIntersecting) {
+      if (e.target.classList.contains("dv")) e.target.style.setProperty("--d", (n++ * .14).toFixed(2) + "s");
+      e.target.classList.add("in"); revealIO.unobserve(e.target);
+    }
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
   els.forEach(el => { el.classList.add("rv"); revealIO.observe(el); });
+  rows.forEach(el => { el.classList.add("dv"); revealIO.observe(el); });
 }
 let countIO = null;
 function animateCounts(){
