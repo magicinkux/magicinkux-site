@@ -159,16 +159,23 @@ h2{font-size:clamp(26px,2.6vw,36px);line-height:1.12}
 .lw{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .lw .lwz{position:absolute;inset:0;width:100%;height:100%;display:block}
 .lw i{position:absolute;display:block}
-.lw .mist{background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0));filter:blur(4px);opacity:0;mix-blend-mode:screen}
+.lw .sky{position:absolute;display:block;overflow:hidden;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+.lw .sky.refl{-webkit-mask:linear-gradient(transparent,#000 40%,transparent);mask:linear-gradient(transparent,#000 40%,transparent);transform:scaleY(-1);opacity:.5}
+.lw .cl{position:absolute;top:0;bottom:0;left:0;width:200%;background-repeat:repeat-x;background-size:50% 100%;mix-blend-mode:screen;opacity:0;transition:opacity 2s ease}
+.lw .c1{background-image:radial-gradient(30% 16% at 18% 22%,rgba(255,255,255,.7),transparent 70%),radial-gradient(22% 12% at 62% 12%,rgba(255,255,255,.55),transparent 70%),radial-gradient(26% 14% at 84% 40%,rgba(255,255,255,.45),transparent 70%);filter:blur(3px)}
+.lw .c2{background-image:radial-gradient(36% 18% at 30% 48%,rgba(255,255,255,.6),transparent 70%),radial-gradient(28% 12% at 78% 26%,rgba(255,255,255,.5),transparent 70%);filter:blur(5px)}
+.lw .c3{background-image:radial-gradient(44% 10% at 50% 66%,rgba(255,255,255,.45),transparent 70%),radial-gradient(30% 8% at 8% 80%,rgba(255,255,255,.4),transparent 70%);filter:blur(7px)}
 .lw .glint{background:repeating-linear-gradient(100deg,rgba(255,255,255,0) 0 7%,rgba(255,255,255,.5) 8%,rgba(255,255,255,0) 9.5%);background-size:220% 100%;mix-blend-mode:soft-light;opacity:0;-webkit-mask:linear-gradient(transparent,#000 35%,#000);mask:linear-gradient(transparent,#000 35%,#000)}
 @media (prefers-reduced-motion:no-preference){
-  .lwin.in .lwz{animation:lwZoom 11s ease-in-out infinite alternate;animation-delay:var(--d)}
-  .lwin.in .mist{animation:lwMist 17s linear infinite;animation-delay:calc(var(--d) - 4s)}
-  .lwin.in .mist.m2{animation-duration:23s;animation-delay:calc(var(--d) - 13s)}
+  .lwin.in .lwz{animation:lwZoom 16s ease-in-out infinite alternate;animation-delay:var(--d)}
+  .lwin.in .cl{opacity:1;animation:lwDrift 70s linear infinite}
+  .lwin.in .c2{animation-duration:46s;opacity:.9}
+  .lwin.in .c3{animation-duration:30s;opacity:.8}
+  .lwin.in .refl .cl{animation-direction:reverse}
   .lwin.in .glint{animation:lwGlint 7s linear infinite;opacity:.55}
 }
-@keyframes lwZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
-@keyframes lwMist{0%{transform:translateX(-70%);opacity:0}15%{opacity:.45}85%{opacity:.45}100%{transform:translateX(70%);opacity:0}}
+@keyframes lwZoom{from{transform:scale(1.01)}to{transform:scale(1.06)}}
+@keyframes lwDrift{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @keyframes lwGlint{from{background-position:0 0}to{background-position:-220% 0}}
 /* DesignOS full-system diagram: live particle flow */
 .dos .dos-svg text{font-family:Geist,'Helvetica Neue',sans-serif}
@@ -885,8 +892,8 @@ function lwin(src, alt, cls){
     const px = (bx0 + bx1) / 2, py = (fy0 + fy1) / 2;
     return `<div class="lw" style="clip-path:polygon(${poly});--d:${i * 1.7}s">
       <img class="lwz" src="${src}" alt="" style="transform-origin:${X(px)} ${Y(py)}">
-      <i class="mist" style="left:${X(bx0 - 40)};top:${Y(by0)};width:${X(fx1 - bx0 + 80)};height:${Y((fy0 - by0) * .7)}"></i>
-      <i class="mist m2" style="left:${X(bx0 - 40)};top:${Y(by0 + (fy0 - by0) * .35)};width:${X(fx1 - bx0 + 80)};height:${Y((fy0 - by0) * .6)}"></i>
+      <span class="sky" style="left:${X(bx0)};top:${Y(by0)};width:${X(fx1 - bx0)};height:${Y((fy0 - by0) * .78)}"><i class="cl c1"></i><i class="cl c2"></i><i class="cl c3"></i></span>
+      <span class="sky refl" style="left:${X(bx0)};top:${Y(fy0)};width:${X(fx1 - bx0)};height:${Y(fy1 - fy0)}"><i class="cl c2"></i></span>
       <i class="glint" style="left:${X(bx0)};top:${Y(fy0)};width:${X(fx1 - bx0)};height:${Y(fy1 - fy0)}"></i>
     </div>`;
   }).join("");
