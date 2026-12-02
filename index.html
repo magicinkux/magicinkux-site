@@ -198,6 +198,22 @@ h2{font-size:clamp(26px,2.6vw,36px);line-height:1.12}
 @keyframes snLet{0%,22%,100%{opacity:0}6%,16%{opacity:1}}
 @keyframes snGlow{0%,22%,100%{opacity:0}6%,16%{opacity:.55}}
 @keyframes snRing{0%{transform:scale(1);opacity:0}2%{opacity:.8}14%,100%{transform:scale(2.8);opacity:0}}
+/* Signals, dot display */
+.fx .sg-l{fill:rgb(225,168,126);opacity:0}
+.fx .sg-orb,.fx .sg-halo,.fx .sg-cov,.fx .sg-ring,.fx .dd-cov{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .fxw.in .sg-l{opacity:1;animation:sgL 16s ease-in-out infinite}
+  .fxw.in .sg-orb{animation:sgOrb 4.2s ease-in-out infinite}
+  .fxw.in .sg-halo{animation:sgHalo 4.2s ease-in-out infinite}
+  .fxw.in .sg-cov{animation:sgCov 7s ease infinite both;animation-delay:calc(var(--i) * .35s)}
+  .fxw.in .sg-ring{animation:sgRing 7s ease-out infinite 1.9s both}
+  .fxw.in .dd-cov{animation:sgCov 6s ease infinite both;animation-delay:calc(var(--i) * .22s + var(--j) * .15s)}
+}
+@keyframes sgL{0%,100%{fill:rgb(225,168,126)}25%{fill:rgb(227,195,200)}50%{fill:rgb(181,203,168)}75%{fill:rgb(166,202,230)}}
+@keyframes sgOrb{0%,100%{transform:scale(.95);opacity:0}50%{transform:scale(1.14);opacity:.6}}
+@keyframes sgHalo{0%,100%{transform:scale(.9);opacity:0}50%{transform:scale(1.35);opacity:.3}}
+@keyframes sgCov{0%{opacity:1}6%{opacity:0}86%{opacity:0}94%,100%{opacity:1}}
+@keyframes sgRing{0%{transform:scale(1);opacity:0}3%{opacity:.9}22%,100%{transform:scale(2.6);opacity:0}}
 /* Living L windows on LUMA output images */
 .lwin{position:relative;overflow:hidden}
 .lw{position:absolute;inset:0;overflow:hidden;pointer-events:none}
@@ -998,6 +1014,40 @@ FX["images/designos/designos-09.jpg"] = () => {
     ${i === 4 ? `<text class="sn-base" x="${x}" y="771" text-anchor="middle" font-size="32.5">1</text>` : ""}
     <text class="sn-let" x="${x}" y="771" text-anchor="middle" font-size="32.5">${l}</text></g>`).join("");
   return `<svg class="fx" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="fx9Blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="14"/></filter></defs>${g}</svg>`;
+};
+FX["images/designos/designos-10.jpg"] = src => {
+  const K = FXK;
+  const dots = [[1634.5, 255.5], [1634.5, 317.5], [1634.5, 379.5], [1671.5, 379.5], [1708.5, 379.5]];
+  return `<svg class="fx" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"><defs>${K.defs}${K.rect("fx10W", 742, 215, 848, 365)}
+    <filter id="fx10G" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="fx10H" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="22"/></filter></defs>
+    <path class="sg-l" d="M687 215 H742 V365 H848 V420 H687 Z"/>
+    <g clip-path="url(#fx10W)">${K.zoom(src, 795, 290)}${K.band(742, 848, [240, 268, 252], .55, 110, 28, .8)}</g>
+    <circle class="sg-halo" cx="1221.5" cy="317" r="70" fill="rgb(156,203,229)" filter="url(#fx10H)" style="transform-origin:1221.5px 317px"/>
+    <circle class="sg-orb" cx="1221.5" cy="317" r="50" fill="rgb(156,203,229)" filter="url(#fx10G)" style="transform-origin:1221.5px 317px"/>
+    ${dots.map((d, i) => `<circle class="sg-cov" style="--i:${i}" cx="${d[0]}" cy="${d[1]}" r="12.5" fill="#0a0a0a"/>`).join("")}
+    <circle class="sg-ring" cx="1708.5" cy="379.5" r="11" fill="none" stroke="rgb(156,203,229)" stroke-width="2" style="transform-origin:1708.5px 379.5px"/>
+  </svg>`;
+};
+FX["images/designos/designos-11.jpg"] = () => {
+  const rows = [
+    { xs: [636, 680, 724, 768, 812], y: 569.5, r: 14.5, bg: "214,232,242" },
+    { xs: [594, 616, 638, 660, 682], y: 881.5, r: 8, bg: "214,232,242" },
+    { xs: [1042, 1064, 1086, 1108, 1130], y: 881.5, r: 8, bg: "228,232,218" },
+    { xs: [1490, 1512, 1534, 1556, 1578], y: 881.5, r: 8, bg: "239,228,198" }
+  ];
+  return `<svg class="fx" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">${rows.map((r, j) => r.xs.map((x, i) =>
+    `<circle class="dd-cov" style="--i:${i};--j:${j}" cx="${x}" cy="${r.y}" r="${r.r}" fill="rgb(${r.bg})"/>`).join("")).join("")}</svg>`;
+};
+FX["images/designos/designos-12.jpg"] = src => {
+  const K = FXK;
+  let defs = K.defs, body = "";
+  [624, 960, 1296, 1632].forEach((x0, i) => {
+    const w = [x0 + 65, 219, x0 + 185, 393];
+    defs += K.rect(`fx12W${i}`, ...w);
+    body += `<g clip-path="url(#fx12W${i})">${K.zoom(src, (w[0] + w[2]) / 2, (w[1] + w[3]) / 2)}${K.band(w[0], w[2], [w[1] + 22, w[1] + 50, w[1] + 34], .6, 120, 30 + i * 4, .8)}</g>`;
+  });
+  return `<svg class="fx" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"><defs>${defs}</defs>${body}</svg>`;
 };
 FX["images/designos/designos-06.jpg"] = src => {
   const cloud = (cx, cy, s, o = .9) => `<g transform="translate(${cx} ${cy}) scale(${s})" opacity="${o}"><ellipse rx="22" ry="9" fill="#fff"/><ellipse cx="-10" cy="-5" rx="11" ry="9" fill="#fff"/><ellipse cx="7" cy="-8" rx="13" ry="11" fill="#fff"/><ellipse cx="18" cy="-2" rx="9" ry="7" fill="#fff"/></g>`;
