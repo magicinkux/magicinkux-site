@@ -83,6 +83,7 @@ The tone is editorial, calm and precise. Personality comes from motion (the livi
 ## Motion
 - **Background**: a full-screen canvas of drifting dots (28–90 depending on screen size, about 12% of them larger) joined by hairlines when close (white, up to 20% opacity). Dots move away from the cursor, and occasionally one glows briefly in a spark color. It pauses when the tab is hidden.
 - **Page entrance**: each block rises 14px and fades in, staggered by 0.08s.
+- **Scroll reveal**: gallery images (and live visuals) rise 14px and fade in as they enter the viewport, 0.9s on the standard easing. Off under reduced motion.
 - **Rotating headline**: lines cycle every 3.4s (the incoming line rises 18px, the outgoing line exits upward). It pauses on hover.
 - **Live dot**: pulses (opacity 1 → .2, 2.4s). The stats dot beats (scale 1 → 1.6, 3.2s).
 - **Reduced motion** (`prefers-reduced-motion: reduce`): the background is drawn once and frozen, with no entrance animation, no rotation and no count-up; hover becomes a static .57 opacity.
