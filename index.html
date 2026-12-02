@@ -181,6 +181,23 @@ h2{font-size:clamp(26px,2.6vw,36px);line-height:1.12}
 @keyframes fxRain{0%{transform:translateY(0);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translateY(190px);opacity:0}}
 @keyframes fxTw{0%,100%{opacity:.25}50%{opacity:1}}
 @keyframes fxOrb{0%,100%{transform:scale(.85);opacity:.55}50%{transform:scale(1.25);opacity:1}}
+/* Five sensors: each dot takes a turn drifting and glowing */
+.fx .sn text{font-family:Geist,'Helvetica Neue',sans-serif}
+.fx .sn-dot{fill:#d4d4d4}
+.fx .sn-base{fill:#fff}
+.fx .sn-let{fill:var(--c);opacity:0}
+.fx .sn-glow,.fx .sn-ring{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .fxw.in .sn-dot{animation:snDot 10s ease-in-out infinite;animation-delay:calc(var(--i) * 2s)}
+  .fxw.in .sn-let{animation:snLet 10s ease-in-out infinite;animation-delay:calc(var(--i) * 2s)}
+  .fxw.in .sn-glow{animation:snGlow 10s ease-in-out infinite;animation-delay:calc(var(--i) * 2s)}
+  .fxw.in .sn-ring{animation:snRing 10s ease-out infinite;animation-delay:calc(var(--i) * 2s + .3s)}
+}
+@media (prefers-reduced-motion:reduce){.fx .sn-dot,.fx .sn-base{display:none}}
+@keyframes snDot{0%,22%,100%{fill:#d4d4d4}5%,17%{fill:var(--c)}}
+@keyframes snLet{0%,22%,100%{opacity:0}6%,16%{opacity:1}}
+@keyframes snGlow{0%,22%,100%{opacity:0}6%,16%{opacity:.55}}
+@keyframes snRing{0%{transform:scale(1);opacity:0}2%{opacity:.8}14%,100%{transform:scale(2.8);opacity:0}}
 /* Living L windows on LUMA output images */
 .lwin{position:relative;overflow:hidden}
 .lw{position:absolute;inset:0;overflow:hidden;pointer-events:none}
@@ -971,6 +988,16 @@ FX["images/designos/designos-08.jpg"] = src => {
   let defs = K.defs, body = "";
   W.forEach((w, i) => { defs += K.rect(`fx8W${i}`, w[0], w[1], w[2], w[3]); body += `<g clip-path="url(#fx8W${i})">${K.zoom(src, (w[0] + w[2]) / 2, (w[1] + w[3]) / 2)}${K.band(w[0], w[2], [w[1] + 30 * w[4], w[1] + 75 * w[4], w[1] + 50 * w[4]], 1.1 * w[4], 260 * w[4], 40 + i * 6, .7)}</g>`; });
   return `<svg class="fx" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"><defs>${defs}</defs>${body}</svg>`;
+};
+FX["images/designos/designos-09.jpg"] = () => {
+  const S = [[320, "L", "255,184,107"], [640, "U", "127,224,212"], [960, "M", "255,143,163"], [1280, "A", "229,156,255"], [1600, "1", "156,203,229"]];
+  const g = S.map(([x, l, c], i) => `<g class="sn" style="--i:${i};--c:rgb(${c})">
+    <circle class="sn-glow" cx="${x}" cy="573" r="34" fill="rgb(${c})" filter="url(#fx9Blur)"/>
+    <circle class="sn-ring" cx="${x}" cy="573" r="18" fill="none" stroke="rgb(${c})" stroke-width="2" style="transform-origin:${x}px 573px"/>
+    <circle class="sn-dot" cx="${x}" cy="573" r="18.5"/>
+    ${i === 4 ? `<text class="sn-base" x="${x}" y="771" text-anchor="middle" font-size="32.5">1</text>` : ""}
+    <text class="sn-let" x="${x}" y="771" text-anchor="middle" font-size="32.5">${l}</text></g>`).join("");
+  return `<svg class="fx" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="fx9Blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="14"/></filter></defs>${g}</svg>`;
 };
 FX["images/designos/designos-06.jpg"] = src => {
   const cloud = (cx, cy, s, o = .9) => `<g transform="translate(${cx} ${cy}) scale(${s})" opacity="${o}"><ellipse rx="22" ry="9" fill="#fff"/><ellipse cx="-10" cy="-5" rx="11" ry="9" fill="#fff"/><ellipse cx="7" cy="-8" rx="13" ry="11" fill="#fff"/><ellipse cx="18" cy="-2" rx="9" ry="7" fill="#fff"/></g>`;
