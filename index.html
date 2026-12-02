@@ -536,7 +536,7 @@ const DOS = (() => {
   <g class="a lines" style="--d:.3s" fill="none" stroke="${K}" stroke-width="1.5">
     <path d="M380 441 V485 H540 V527"/><path d="M900 444 V485 H1260 V527"/>
     <path d="M260 605 H1460"/><path d="M1460 405 V775"/><path d="M1460 405 H1540"/><path d="M1460 775 H1540"/>
-    <path d="M620 684 V850"/>
+    <path d="M648 684 V850"/>
   </g>
   <g class="parts"></g>
   ${node("n-req", .35, `<rect class="bx" x="40" y="538" width="220" height="134" fill="#fff" stroke="${K}" stroke-width="1.5"/>
@@ -584,7 +584,7 @@ const DOS = (() => {
   const BASE = { ship: "M260 605 H1460 V405 H1540", rev: "M260 605 H1460 V775 H1540", ask: "M260 605 H620 V850", s: "M380 441 V485 H540 V527", loop: "M1660 326 V255 H380 V288" };
   const CFG = {
     dos: { paths: { ...BASE, f: "M900 444 V485 H540 V527" }, gates: [[420, 660, "n-ai"], [780, 1019, "n-chk"], [1140, 1379, "n-vol"]], drop: [0, 0, 0], split: .72, rate: [.2, .32], ends: { ship: "n-ship", rev: "n-rev", ask: "n-ask", s: "n-ai", f: "n-ai", loop: "n-skill" } },
-    jr:  { paths: { ...BASE, f: "M900 444 V485 H1260 V527" }, gates: [[420, 660, "n-ai"], [780, 1019, "n-pick"], [1140, 1379, "n-tail"]], drop: [.5, .5, 0], split: .6, rate: [.12, .22], ends: { ship: "n-ship", rev: "n-rev", ask: "n-ask", s: "n-ai", f: "n-tail", loop: "n-skill" } }
+    jr:  { paths: { ...BASE, ask: "M260 605 H648 V850", f: "M900 444 V485 H1260 V527" }, gates: [[420, 660, "n-ai"], [780, 1019, "n-pick"], [1140, 1379, "n-tail"]], drop: [.5, .5, 0], split: .6, rate: [.12, .22], ends: { ship: "n-ship", rev: "n-rev", ask: "n-ask", s: "n-ai", f: "n-tail", loop: "n-skill" } }
   };
 
   function start(fig){
